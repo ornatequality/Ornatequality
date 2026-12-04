@@ -1,63 +1,66 @@
 import React from "react";
+import Image from "next/image";
 import ContactForm from "@/components/forms/ContactForm";
 import { playfair } from "@/lib/fonts";
 import styles from "@/styles/ads.module.css";
+import officePhoto from "@/assests/office-team.jpg";
+import bisIcon from "@/assests/serviceslogo/bis.webp";
+import isiIcon from "@/assests/serviceslogo/isi.webp";
+import wpcIcon from "@/assests/certi-img/wpc.webp";
+import tecIcon from "@/assests/serviceslogo/tec.webp";
+import lmpcIcon from "@/assests/serviceslogo/lmpc.webp";
+import beeIcon from "@/assests/serviceslogo/bee.webp";
+import fmcsIcon from "@/assests/serviceslogo/fmcs.webp";
 
-function IconBulb(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M9 21h6v-1H9v1Zm3-19a6 6 0 0 0-4 10.7V16h8v-3.3A6 6 0 0 0 12 2Z"
-      />
-    </svg>
-  );
-}
+const PILLS = ["BIS", "BIS CRS", "EPR", "WPC", "BEE", "LMPC", "Inspection"] as const;
 
-function IconExpert(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" {...props}>
-      <path fill="currentColor" d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-7 18a7 7 0 0 1 14 0H5Z" />
-    </svg>
-  );
-}
-
-function IconFast(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" {...props}>
-      <path fill="currentColor" d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z" />
-    </svg>
-  );
-}
-
-function IconSupport(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M12 2 4 5.5V11c0 5.25 3.45 10.2 8 11 4.55-.8 8-5.75 8-11V5.5L12 2Z"
-      />
-    </svg>
-  );
-}
-
-function IconHassle(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M12 2 4 5.5V11c0 5.25 3.45 10.2 8 11 4.55-.8 8-5.75 8-11V5.5L12 2Zm-1 13.1-3.2-3.2 1.4-1.4L11 12.3l4.8-4.8 1.4 1.4L11 15.1Z"
-      />
-    </svg>
-  );
-}
-
-const FEATURES = [
-  { title: "Expert Guidance", Icon: IconExpert },
-  { title: "Faster Process", Icon: IconFast },
-  { title: "End-to-End Support", Icon: IconSupport },
-  { title: "Hassle-free Experience", Icon: IconHassle },
+const CHECKS = [
+  "We check which approvals apply before you spend on testing",
+  "Documents, lab testing, portal filing and follow-up in one place",
+  "Inspections at every production stage, with a clear photo report",
 ] as const;
+
+const CERT_BADGES = [
+  { label: "BIS", src: bisIcon },
+  { label: "ISI", src: isiIcon },
+  { label: "CRS", src: bisIcon },
+  { label: "WPC", src: wpcIcon },
+  { label: "TEC", src: tecIcon },
+  { label: "LMPC", src: lmpcIcon },
+  { label: "BEE", src: beeIcon },
+  { label: "FMCS", src: fmcsIcon },
+] as const;
+
+const WHATSAPP_HREF =
+  "https://wa.me/919266877738?text=" +
+  encodeURIComponent("Hi, I would like help with product certification.");
+
+function IconCheck() {
+  return (
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+      <circle cx="10" cy="10" r="10" fill="#dcfce7" />
+      <path
+        d="M6.2 10.3 8.6 12.7 13.8 7.4"
+        fill="none"
+        stroke="#16a34a"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function IconWhatsApp(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...props}>
+      <path
+        fill="currentColor"
+        d="M20 11.5A8.5 8.5 0 0 1 7.3 18.8L4 20l1.3-3.2A8.5 8.5 0 1 1 20 11.5Zm-8.5 6.7c.9 0 1.8-.2 2.6-.5l.6-.3.6.2 1.6.4-.4-1.5-.2-.6.3-.6a6.5 6.5 0 1 0-5.1 2.9Zm3.6-4.7c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1-.9-.4-1.7-1.1-2.2-2-.1-.2 0-.3.1-.5l.4-.5c.1-.2.2-.3.1-.5l-.6-1.4c-.2-.4-.3-.4-.5-.4h-.4c-.2 0-.5.1-.7.3-.7.7-.9 1.8-.2 3 .8 1.4 1.8 2.5 3.3 3.3 1.4.7 2 .8 2.7.7.4 0 1.2-.4 1.4-.9.1-.4.1-.8 0-.9-.1-.1-.2-.1-.4-.2Z"
+      />
+    </svg>
+  );
+}
 
 export default function AdsHero() {
   return (
@@ -65,62 +68,123 @@ export default function AdsHero() {
       <div className={styles.heroInner}>
         <div className={styles.heroLeft}>
           <p className={styles.tagline}>
-            <span className={styles.taglineIcon} aria-hidden="true">
-              <IconBulb />
-            </span>
-            Your Certification, Our Responsibility
+            <span className={styles.taglineCount}>27+</span>
+            certifications, registrations and inspections
           </p>
 
-          <h1 className={`${styles.headline} ${playfair.className}`}>
-            Get Your Product Certified in India{" "}
-            <span className={styles.headlineAccent}>with Ease!</span>
+          <h1 className={styles.headline}>
+            Product Certification, Registration and Inspection Services in India
           </h1>
 
-          <p className={styles.subheadline}>
-            Complete Certification &amp; Compliance Solutions for Manufacturers, Importers and
-            Brands.
+          <p className={styles.leadLine}>
+            Get your <span>EPR registration</span> handled end to end.
           </p>
 
-          <div className={styles.featureRow} role="list">
-            {FEATURES.map(({ title, Icon }) => (
-              <div key={title} className={styles.featureItem} role="listitem">
-                <span className={styles.featureDot} aria-hidden="true">
-                  <Icon />
-                </span>
-                {title}
-              </div>
+          <p className={styles.subheadline}>
+            One team for every approval your product needs: BIS, EPR, WPC, BEE, LMPC and more, plus
+            quality inspections at your supplier&apos;s factory.
+          </p>
+
+          <div className={styles.pillRow} aria-label="Services">
+            {PILLS.map((pill) => (
+              <span key={pill} className={styles.pill}>
+                {pill}
+              </span>
             ))}
           </div>
 
+          <ul className={styles.checkList}>
+            {CHECKS.map((item) => (
+              <li key={item}>
+                <IconCheck />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
           <div className={styles.ctaRow}>
             <a className={styles.ctaPrimary} href="#consultation-form">
-              Get Expert Consultation
+              Find My Approvals
+              <span aria-hidden="true">→</span>
             </a>
-            <a className={styles.ctaSecondary} href="#consultation-form">
-              Know Your Certification Requirement
+            <a className={styles.ctaWhatsapp} href={WHATSAPP_HREF} target="_blank" rel="noreferrer">
+              <IconWhatsApp />
+              WhatsApp Us
             </a>
           </div>
         </div>
 
-        <div className={styles.heroRight}>
-          <div className={styles.formCard} id="consultation-form">
-            <div className={styles.formCardAccent} aria-hidden="true" />
-            <div className={styles.formCardBody}>
-              <h2 className={styles.formCardTitle}>Check Your Product Certification Requirement</h2>
-              <p className={styles.formCardSubtitle}>Talk to our compliance experts today!</p>
+        <div className={styles.heroRight} id="consultation-form">
+          <div className={styles.consultCard}>
+            <div className={styles.consultPhoto}>
+              <Image
+                src={officePhoto}
+                alt="Ornate Quality consultant at our Sector 94, Noida office"
+                fill
+                sizes="(max-width: 900px) 92vw, 360px"
+                quality={82}
+                priority
+              />
+              <span className={styles.officeChip}>
+                <span className={styles.officeDot} aria-hidden="true" />
+                Our office, Sector 94, Noida
+              </span>
+              <div className={styles.photoTrust}>
+                <span className={styles.photoTrustIcon} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28">
+                    <path
+                      fill="currentColor"
+                      d="M12 2 4 5v6c0 5.2 3.4 10 8 11 4.6-1 8-5.8 8-11V5l-8-3Zm-1.1 14.2-3.4-3.4 1.4-1.4 2 2 4.3-4.3 1.4 1.4-5.7 5.7Z"
+                    />
+                  </svg>
+                </span>
+                <div>
+                  <b>Trusted by 1 Lakh+</b>
+                  <span>businesses across India</span>
+                </div>
+              </div>
+            </div>
+
+            <span className={styles.yearsBadge} aria-hidden="true">
+              <strong>15+</strong>
+              YEARS
+              <em>OF TRUST &amp; EXCELLENCE</em>
+            </span>
+
+            <div className={styles.consultForm}>
+              <div className={styles.formHeader}>
+                <span className={styles.formHeaderIcon} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20">
+                    <path
+                      fill="currentColor"
+                      d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-3.3 0-6 1.6-6 3.5V20h12v-2.5c0-1.9-2.7-3.5-6-3.5Z"
+                    />
+                  </svg>
+                </span>
+                <h2 className={`${styles.formCardTitle} ${playfair.className}`}>
+                  Book an Expert Consultation
+                </h2>
+              </div>
+              <p className={styles.formCardSubtitle}>
+                Fill in your details and our compliance expert will get in touch with you shortly.
+              </p>
 
               <ContactForm variant="ads" />
+            </div>
 
-              <p className={styles.formSecure}>
-                <span className={styles.formSecureIcon} aria-hidden="true">🔒</span>
-                Your information is 100% secure with us.
-              </p>
+            <div className={styles.heroCerts} aria-label="Certifications we support">
+              {CERT_BADGES.map(({ label, src }) => (
+                <div key={label} className={styles.heroCert}>
+                  <span className={styles.heroCertIcon}>
+                    <Image src={src} alt="" fill sizes="36px" />
+                  </span>
+                  <span>{label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
-
-      <div className={styles.heroWave} aria-hidden="true" />
     </section>
   );
 }

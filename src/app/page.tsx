@@ -7,7 +7,7 @@ const About = dynamic(() => import("@/components/Home/About"));
 const Services = dynamic(() => import("@/components/Home/Services"));
 const TrustProcess = dynamic(() => import("@/components/Home/TrustProcess"));
 const BlogSection = dynamic(() => import("@/components/Home/BlogSection"));
-const ValuedClients = dynamic(() => import("@/components/Home/ValuedClients"));
+const AdsBrandMarquee = dynamic(() => import("@/app/ads/sections/AdsBrandMarquee"));
 const ClientTestimonials = dynamic(() => import("@/components/Home/ClientTestimonials"));
 const Query = dynamic(() => import("@/components/Home/Query"));
 const Industries = dynamic(() => import("@/components/Home/Industries"));
@@ -76,7 +76,7 @@ export default async function HomePage() {
       <Services />
       <TrustProcess />
       <BlogSection posts={posts} />
-      <ValuedClients />
+      <AdsBrandMarquee />
       <ClientTestimonials variant="home" />
       <Industries />
       <Query />

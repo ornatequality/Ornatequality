@@ -11,8 +11,9 @@ import ConsultationPopupGate from "@/components/popup/ConsultationPopupGate";
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
+  const isEnquiries = pathname?.startsWith("/enquiries");
 
-  if (isAdmin) {
+  if (isAdmin || isEnquiries) {
     return <>{children}</>;
   }
 

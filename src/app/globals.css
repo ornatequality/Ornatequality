@@ -188,6 +188,22 @@ body {
   line-height: 1.55;
 }
 
+.home-page h2[data-ads-brand-heading],
+.home-page h2[data-ads-brand-heading][class] {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #0a1e4d;
+}
+
+.home-page h2[data-ads-brand-heading]::first-letter {
+  text-transform: uppercase;
+  font-size: inherit;
+}
+
 *,
 *::before,
 *::after {

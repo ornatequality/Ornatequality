@@ -27,7 +27,7 @@ export function AboutStatsBar() {
             <IconBadge />
           </span>
           <div className={styles.aboutBarStatText}>
-            <span className={styles.aboutBarStatValue}>5000+</span>
+            <span className={styles.aboutBarStatValue}>1 Lakh+</span>
             <span className={styles.aboutBarStatLabel}>Projects Completed</span>
           </div>
         </div>
@@ -37,7 +37,7 @@ export function AboutStatsBar() {
             <IconGlobe />
           </span>
           <div className={styles.aboutBarStatText}>
-            <span className={styles.aboutBarStatValue}>100+</span>
+            <span className={styles.aboutBarStatValue}>500+</span>
             <span className={styles.aboutBarStatLabel}>Global Clients</span>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function AboutStatsBar() {
             <IconUsers />
           </span>
           <div className={styles.aboutBarStatText}>
-            <span className={styles.aboutBarStatValue}>25+</span>
+            <span className={styles.aboutBarStatValue}>250+</span>
             <span className={styles.aboutBarStatLabel}>Industry Experts</span>
           </div>
         </div>

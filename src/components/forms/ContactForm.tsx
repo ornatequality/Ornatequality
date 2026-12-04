@@ -67,6 +67,12 @@ const MessageIcon = () => (
   </OutlineIcon>
 );
 
+const ShieldIcon = () => (
+  <OutlineIcon>
+    <path d="M12 3 5 6v6c0 4.2 2.8 8 7 9 4.2-1 7-4.8 7-9V6l-7-3Z" />
+  </OutlineIcon>
+);
+
 const SendIcon = () => (
   <OutlineIcon width="22" height="22" strokeWidth="1.9">
     <path d="M21 3 10 14" />
@@ -92,14 +98,26 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          phone: formData.get("phone"),
-          city: formData.get("city"),
-          message: formData.get("message"),
-          source: variant === "ads" ? "ads-landing" : "contact-page",
-        }),
+        body: JSON.stringify(
+          variant === "ads"
+            ? {
+                name: formData.get("name"),
+                email: formData.get("email"),
+                phone: formData.get("phone"),
+                city: formData.get("city"),
+                service: formData.get("service"),
+                message: `Ads landing request for: ${formData.get("service") || "consultation"}`,
+                source: "ads-landing",
+              }
+            : {
+                name: formData.get("name"),
+                email: formData.get("email"),
+                phone: formData.get("phone"),
+                city: formData.get("city"),
+                message: formData.get("message"),
+                source: "contact-page",
+              }
+        ),
       });
 
       const result = await parseApiResponse(response);
@@ -133,6 +151,115 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
         <span className={styles.fieldIcon}>{icon}</span>
         {control}
       </div>
+    );
+  }
+
+  const adsServices = [
+    "BIS Certification",
+    "ISI Mark Certification",
+    "BIS CRS Registration",
+    "WPC Approval",
+    "TEC Certification",
+    "LMPC Registration",
+    "BEE Registration",
+    "FMCS Certification",
+    "Inspection",
+    "Other / Not Sure",
+  ] as const;
+
+  if (variant === "ads") {
+    return (
+      <>
+        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          <label className={styles.field}>
+            <span className={styles.fieldIcon}>
+              <UserIcon />
+            </span>
+            <input name="name" type="text" placeholder="Full Name" required autoComplete="name" />
+          </label>
+          <label className={styles.field}>
+            <span className={styles.fieldIcon}>
+              <MailIcon />
+            </span>
+            <input
+              name="email"
+              type="email"
+              placeholder="Business Email"
+              required
+              autoComplete="email"
+            />
+          </label>
+          <label className={styles.field}>
+            <span className={styles.fieldIcon}>
+              <PhoneIcon />
+            </span>
+            <span className={styles.phonePrefix} aria-hidden="true">
+              +91
+            </span>
+            <input
+              className={styles.phoneInput}
+              name="phone"
+              type="tel"
+              placeholder="Phone Number"
+              required
+              inputMode="numeric"
+              autoComplete="tel"
+              pattern="[0-9]{10,15}"
+              minLength={10}
+              maxLength={15}
+              onInput={(event) => {
+                event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 15);
+              }}
+            />
+          </label>
+          <label className={styles.field}>
+            <span className={styles.fieldIcon}>
+              <PinIcon />
+            </span>
+            <input name="city" type="text" placeholder="City" required autoComplete="address-level2" />
+          </label>
+          <label className={styles.field}>
+            <span className={styles.fieldIcon}>
+              <ShieldIcon />
+            </span>
+            <select name="service" defaultValue="" required aria-label="Select a service">
+              <option value="" disabled>
+                Select a service
+              </option>
+              {adsServices.map((service) => (
+                <option key={service} value={service}>
+                  {service}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className={styles.submit} type="submit" disabled={status === "loading"}>
+            <SendIcon />
+            {status === "loading" ? "SUBMITTING..." : "REQUEST EXPERT CONSULTATION"}
+          </button>
+          <p className={styles.secureLine}>
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+              <path
+                fill="currentColor"
+                d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2Zm-3 0H10V6a2 2 0 0 1 4 0v2Z"
+              />
+            </svg>
+            Your information is safe with us. No spam, ever.
+          </p>
+        </form>
+
+      {status === "success" && (
+        <p className={`${styles.formStatus} ${styles.formStatusSuccess}`} role="status">
+          Thank you! Your message has been sent successfully.
+        </p>
+      )}
+
+      {status === "error" && (
+        <p className={`${styles.formStatus} ${styles.formStatusError}`} role="alert">
+          {errorMessage}
+        </p>
+      )}
+    </>
     );
   }
 
@@ -204,8 +331,8 @@ export default function ContactForm({ variant = "default" }: ContactFormProps) {
         )}
 
         <button className={styles.submit} type="submit" disabled={status === "loading"}>
-          {status === "loading" ? "Submitting..." : showIcons ? "Submit Message" : "Submit"}
-          {showIcons && status !== "loading" && (
+          {status === "loading" ? "Submitting..." : "Submit Message"}
+          {status !== "loading" && (
             <span className={styles.submitIcon}>
               <SendIcon />
             </span>

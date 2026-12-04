@@ -130,24 +130,6 @@ const FEATURES = [
   },
 ] as const;
 
-const POPUP_SEEN_KEY = "consultation_popup_seen";
-
-function hasSeenPopup() {
-  try {
-    return sessionStorage.getItem(POPUP_SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function markPopupSeen() {
-  try {
-    sessionStorage.setItem(POPUP_SEEN_KEY, "1");
-  } catch {
-    // ignore storage errors (private browsing, etc.)
-  }
-}
-
 function IconUser(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" {...props}>
@@ -222,6 +204,7 @@ function IconLock(props: React.SVGProps<SVGSVGElement>) {
 export default function ConsultationPopup() {
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [serviceOpen, setServiceOpen] = useState(false);
@@ -229,7 +212,6 @@ export default function ConsultationPopup() {
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const dismissPopup = useCallback(() => {
-    markPopupSeen();
     setOpen(false);
   }, []);
 
@@ -238,15 +220,14 @@ export default function ConsultationPopup() {
   }, []);
 
   useEffect(() => {
-    if (!mounted || hasSeenPopup()) return;
+    if (!mounted || open || isSubmitted || status === "loading") return;
 
     const timer = window.setTimeout(() => {
       setOpen(true);
-      markPopupSeen();
-    }, 1500);
+    }, 30000);
 
     return () => window.clearTimeout(timer);
-  }, [mounted]);
+  }, [mounted, open, isSubmitted, status]);
 
   useEffect(() => {
     if (!open) return;
@@ -310,6 +291,7 @@ export default function ConsultationPopup() {
       }
 
       setStatus("success");
+      setIsSubmitted(true);
       pushGenerateLeadEvent({ page_type: "contact" });
 
       setTimeout(() => {

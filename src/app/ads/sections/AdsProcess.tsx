@@ -1,65 +1,55 @@
 import React from "react";
 import styles from "@/styles/ads.module.css";
-import AdsSectionHeader from "./AdsSectionHeader";
 
 const STEPS = [
   {
     no: 1,
-    title: "Share Your Product Details",
-    desc: "Tell us about your product and target market requirements.",
+    title: "Requirement check",
+    desc: "We confirm which approvals and inspections your product needs.",
   },
   {
     no: 2,
-    title: "Get Expert Advice",
-    desc: "Our specialists recommend the right certification path.",
+    title: "Documents",
+    desc: "We prepare and review every document before filing.",
   },
   {
     no: 3,
-    title: "Complete Process",
-    desc: "We manage documentation, testing and regulatory coordination.",
+    title: "Testing or inspection",
+    desc: "Samples go to the right lab, or our inspector visits the factory.",
   },
   {
     no: 4,
-    title: "Receive Your Certification",
-    desc: "Get your approval and enter the market with confidence.",
+    title: "Filing and follow-up",
+    desc: "We file on the official portal and answer every query.",
+  },
+  {
+    no: 5,
+    title: "Approval and after-care",
+    desc: "You get your approval or report, with reminders for renewals.",
   },
 ] as const;
 
 export default function AdsProcess() {
   return (
-    <section className={styles.processSection} aria-labelledby="ads-process-heading">
-      <div className={styles.container}>
-        <AdsSectionHeader
-          id="ads-process-heading"
-          eyebrow="Simple Process"
-          title="How It Works"
-          subtitle="Four clear steps from product inquiry to certification — with expert guidance at every stage."
-        />
+    <section className={styles.howSection} aria-labelledby="ads-how-heading">
+      <div className={styles.howInner}>
+        <p className={styles.howEyebrow}>
+          <span aria-hidden="true" />
+          How it works
+        </p>
+        <h2 id="ads-how-heading" className={styles.howTitle}>
+          One process for <em>every service</em>
+        </h2>
 
-        <div className={styles.processLayout}>
-          <div className={styles.processSteps} role="list">
-            {STEPS.map(({ no, title, desc }) => (
-              <div key={no} className={styles.processStep} role="listitem">
-                <div className={styles.processNo} aria-hidden="true">
-                  {no}
-                </div>
-                <h3 className={styles.processTitle}>{title}</h3>
-                <p className={styles.processDesc}>{desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <aside className={styles.callbackCard} aria-label="Request a callback">
-            <h3 className={styles.callbackTitle}>Ready to Get Started?</h3>
-            <p className={styles.callbackText}>
-              Share your details and our compliance experts will guide you on the right certification
-              path for your product.
-            </p>
-            <a className={styles.callbackBtn} href="#consultation-form">
-              Request a Callback
-            </a>
-          </aside>
-        </div>
+        <ol className={styles.howTrack}>
+          {STEPS.map(({ no, title, desc }) => (
+            <li key={no} className={styles.howStep} data-last={no === 5 ? "true" : undefined}>
+              <span className={styles.howNum}>{no}</span>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

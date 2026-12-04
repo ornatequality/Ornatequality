@@ -229,7 +229,7 @@ const Hero = () => {
               <IconShieldCheck />
             </span>
             <div className={styles.barStatText}>
-              <span className={styles.barStatValue}>5000+</span>
+              <span className={styles.barStatValue}>1 Lakh+</span>
               <span className={styles.barStatLabel}>Certifications Delivered</span>
             </div>
           </div>

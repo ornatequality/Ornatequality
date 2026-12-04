@@ -27,6 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${CANONICAL_ORIGIN}/lp/compliance-services`,
+      lastModified: new Date("2026-12-03"),
+    },
     ...serviceEntries,
     {
       url: FURNITURE_CANONICAL,

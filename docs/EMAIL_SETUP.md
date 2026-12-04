@@ -51,6 +51,14 @@ Add the same variables in your hosting dashboard:
 - `FORM_NOTIFY_EMAIL=chetan@ornatequality.com`
 - `MONGODB_URI`, `SMTP_USER`, `SMTP_PASS`
 
+Hidden enquiries page (`/enquiries`) — not in the public menu:
+
+```env
+LEADS_PAGE_PASSWORD=choose-a-long-password
+```
+
+Session signing uses `ADMIN_SESSION_SECRET` (or optional `LEADS_SESSION_SECRET`, min 24 characters).
+
 Redeploy after saving env vars.
 
 ## Speed

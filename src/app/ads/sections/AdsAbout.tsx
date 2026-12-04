@@ -8,7 +8,7 @@ import buildingImg from "@/assests/supernova.webp";
 const STATS = [
   { value: "5000+", label: "Satisfied Clients" },
   { value: "25+", label: "Industries Served" },
-  { value: "10000+", label: "Certifications Completed" },
+  { value: "1 Lakh+", label: "Certifications Completed" },
   { value: "100%", label: "Client Satisfaction" },
 ] as const;
 

@@ -4,7 +4,7 @@ export const HOME_TITLE =
   "BIS Certification Consultant India | Ornate Quality Services";
 
 export const HOME_DESCRIPTION =
-  "India's trusted BIS Certification Consultant. Expert support for WPC, TEC, CRS, BEE, EPR & LMPC. 15+ years · 5000+ certifications · 98% success rate. Expert consultation.";
+  "India's trusted BIS Certification Consultant. Expert support for WPC, TEC, CRS, BEE, EPR & LMPC. 15+ years · 1 Lakh+ certifications · 98% success rate. Expert consultation.";
 
 export const HOME_KEYWORDS = [
   "BIS Certification Consultant India",

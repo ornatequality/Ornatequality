@@ -252,6 +252,8 @@
   text-align: left;
   padding: 12px 14px;
   border-bottom: 1px solid #eef1f6;
+  color: #0a1f44;
+  vertical-align: top;
 }
 
 .table th {

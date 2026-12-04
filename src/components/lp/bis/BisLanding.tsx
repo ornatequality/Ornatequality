@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { manrope } from "@/lib/fonts";
 import BisLpForm from "./BisLpForm";
+import GroundWorkSection from "@/components/common/GroundWorkSection";
+import TeamOnGroundSection from "@/components/common/TeamOnGroundSection";
 import { type SchemeKey } from "./scheme";
 import styles from "@/styles/lpBis.module.css";
 
@@ -177,7 +179,7 @@ export default function BisLanding({ initialScheme }: BisLandingProps) {
             <p className={styles.lead}>{copy.lead}</p>
             <ul className={styles.pills}>
               <li>Since 2013</li>
-              <li>5000+ certifications</li>
+              <li>1 Lakh+ certifications</li>
               <li>Office No. 1726, Astralis Tower, Sector 94</li>
             </ul>
           </div>
@@ -295,6 +297,9 @@ export default function BisLanding({ initialScheme }: BisLandingProps) {
           </p>
         </div>
       </section>
+
+      <GroundWorkSection />
+      <TeamOnGroundSection />
 
       <section className={styles.section} aria-labelledby="covers-heading">
         <div className={styles.wrap}>

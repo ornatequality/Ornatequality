@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import {
   jsonLdScript,
   organizationSchema,
@@ -19,6 +20,11 @@ function schemaScriptId(schema: object, index: number) {
 }
 
 export function JsonLdScripts({ extra = [] }: JsonLdScriptsProps) {
+  const pathname = usePathname();
+  if (pathname === "/lp/compliance-services") {
+    return null;
+  }
+
   const schemas = [organizationSchema, professionalServiceSchema, webSiteSchema, ...extra];
 
   return <JsonLdList schemas={schemas} />;

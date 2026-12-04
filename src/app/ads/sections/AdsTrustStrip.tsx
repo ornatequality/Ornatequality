@@ -3,8 +3,8 @@ import styles from "@/styles/ads.module.css";
 
 const ITEMS = [
   { value: "15+", label: "Years Experience" },
-  { value: "5000+", label: "Certifications Delivered" },
-  { value: "100+", label: "Global Clients" },
+  { value: "1 Lakh+", label: "Certifications Delivered" },
+  { value: "500+", label: "Global Clients" },
   { value: "98%", label: "Success Rate" },
 ] as const;
 

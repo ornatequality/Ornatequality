@@ -300,7 +300,7 @@ const GROUPS: ServiceGroup[] = [
 const STATS = [
   { value: "28+", label: "Comprehensive Services" },
   { value: "Pan India & Global", label: "Service Network" },
-  { value: "5000+", label: "Certificates Issued" },
+  { value: "1 Lakh+", label: "Certificates Issued" },
   { value: "15+ years", label: "Certified Experience" },
 ];
 

@@ -54,6 +54,11 @@ const nextConfig: NextConfig = {
         destination: "/services/nabl-lab-testing-services",
         permanent: true,
       },
+      {
+        source: "/ads",
+        destination: "/lp/compliance-services",
+        permanent: true,
+      },
     ];
   },
   async headers() {

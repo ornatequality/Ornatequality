@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
               {SITE_LEGAL_NAME} (&quot;{SITE_NAME}&quot;, &quot;we&quot;, &quot;us&quot;, or
               &quot;our&quot;) operates {SITE_URL}. This policy explains how we collect, use, store,
               and protect your personal information when you visit our website, submit enquiry forms,
-              or interact with our services — including our ads landing page at {SITE_URL}/ads.
+              or interact with our services — including our ads landing page at {SITE_URL}/lp/compliance-services.
             </p>
             <p className={styles.text}>
               We comply with applicable Indian data protection laws, including the Digital Personal
@@ -88,8 +88,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <p className={styles.text}>
               <strong>Marketing cookies</strong> (e.g. Google Ads conversion tracking) help us
-              measure the effectiveness of our advertising campaigns, including on our /ads landing
-              page. These are only activated after you accept cookies.
+              measure the effectiveness of our advertising campaigns, including on our
+              /lp/compliance-services landing page. These are only activated after you accept cookies.
             </p>
             <p className={styles.text}>
               You can manage your preferences at any time using the cookie banner on our website, or
