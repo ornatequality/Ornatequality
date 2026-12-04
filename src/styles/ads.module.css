@@ -665,6 +665,16 @@
   overflow: hidden;
 }
 
+.brandStripHome {
+  padding: clamp(48px, 7vw, 72px) 0 clamp(36px, 5vw, 52px);
+  background: #fff;
+  color: #001b3d;
+}
+
+.brandHomeTracks {
+  margin-top: clamp(36px, 5vw, 52px);
+}
+
 .brandHeading {
   display: flex;
   align-items: center;

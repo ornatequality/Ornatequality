@@ -220,7 +220,7 @@ const Hero = () => {
             </span>
             <div className={styles.barStatText}>
               <span className={styles.barStatValue}>15+</span>
-              <span className={styles.barStatLabel}>Years Experience</span>
+              <span className={styles.barStatLabel}>Years experience</span>
             </div>
           </div>
 
@@ -230,7 +230,7 @@ const Hero = () => {
             </span>
             <div className={styles.barStatText}>
               <span className={styles.barStatValue}>1 Lakh+</span>
-              <span className={styles.barStatLabel}>Certifications Delivered</span>
+              <span className={styles.barStatLabel}>Certifications delivered</span>
             </div>
           </div>
 
@@ -239,8 +239,8 @@ const Hero = () => {
               <IconGlobe />
             </span>
             <div className={styles.barStatText}>
-              <span className={styles.barStatValue}>100+</span>
-              <span className={styles.barStatLabel}>Global Clients</span>
+              <span className={styles.barStatValue}>500+</span>
+              <span className={styles.barStatLabel}>Global clients</span>
             </div>
           </div>
 
@@ -250,7 +250,7 @@ const Hero = () => {
             </span>
             <div className={styles.barStatText}>
               <span className={styles.barStatValue}>98%</span>
-              <span className={styles.barStatLabel}>Success Rate</span>
+              <span className={styles.barStatLabel}>Success rate</span>
             </div>
           </div>
         </div>

@@ -1,6 +1,8 @@
 import React from "react";
 import Image, { type StaticImageData } from "next/image";
+import { playfair } from "@/lib/fonts";
 import styles from "@/styles/ads.module.css";
+import vc from "@/styles/valuedClients.module.css";
 
 import adani from "@/assests/clientbrandlogo/adani.png";
 import aiwa from "@/assests/clientbrandlogo/aiwa.png";
@@ -117,17 +119,47 @@ function BrandTrack({
   );
 }
 
-export default function AdsBrandMarquee() {
-  return (
-    <section className={styles.brandStrip} aria-labelledby="ads-brands-heading">
-      <h2 id="ads-brands-heading" className={styles.brandHeading} data-ads-brand-heading="">
-        <span className={styles.brandHeadingLine} aria-hidden="true" />
-        Trusted by <strong>manufacturers and brands</strong> across India
-        <span className={styles.brandHeadingLine} aria-hidden="true" />
-      </h2>
+export default function AdsBrandMarquee({
+  variant = "ads",
+}: {
+  variant?: "ads" | "home";
+}) {
+  const isHome = variant === "home";
 
-      <BrandTrack brands={ROW_ONE} stripId="r1" />
-      <BrandTrack brands={ROW_TWO} stripId="r2" reverse />
+  return (
+    <section
+      className={isHome ? `${styles.brandStrip} ${styles.brandStripHome}` : styles.brandStrip}
+      aria-labelledby={isHome ? "home-brands-heading" : "ads-brands-heading"}
+    >
+      {isHome ? (
+        <div className={vc.container}>
+          <div className={vc.headingBlock}>
+            <h2
+              id="home-brands-heading"
+              className={`${vc.heading} ${playfair.className}`}
+              data-valued-clients-heading=""
+            >
+              Our Valued Clients
+            </h2>
+            <div className={vc.headingUnderline} aria-hidden="true" />
+            <p className={vc.subheading}>
+              Trusted by leading brands and organizations across multiple industries for reliable
+              certification, compliance, and end-to-end regulatory support.
+            </p>
+          </div>
+        </div>
+      ) : (
+        <h2 id="ads-brands-heading" className={styles.brandHeading} data-ads-brand-heading="">
+          <span className={styles.brandHeadingLine} aria-hidden="true" />
+          Trusted by <strong>manufacturers and brands</strong> across India
+          <span className={styles.brandHeadingLine} aria-hidden="true" />
+        </h2>
+      )}
+
+      <div className={isHome ? styles.brandHomeTracks : undefined}>
+        <BrandTrack brands={ROW_ONE} stripId="r1" />
+        <BrandTrack brands={ROW_TWO} stripId="r2" reverse />
+      </div>
     </section>
   );
 }

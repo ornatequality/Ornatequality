@@ -76,7 +76,7 @@ export default async function HomePage() {
       <Services />
       <TrustProcess />
       <BlogSection posts={posts} />
-      <AdsBrandMarquee />
+      <AdsBrandMarquee variant="home" />
       <ClientTestimonials variant="home" />
       <Industries />
       <Query />

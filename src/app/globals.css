@@ -204,6 +204,19 @@ body {
   font-size: inherit;
 }
 
+.home-page h2[data-valued-clients-heading],
+.home-page h2[data-valued-clients-heading][class] {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  color: #001b3d !important;
+  font-size: clamp(32px, 3.6vw + 14px, 56px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-transform: lowercase;
+  opacity: 1;
+}
+
+
 *,
 *::before,
 *::after {
