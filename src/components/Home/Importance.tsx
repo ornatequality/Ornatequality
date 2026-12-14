@@ -1,5 +1,4 @@
 import React from "react";
-import { playfair } from "@/lib/fonts";
 import styles from "../../styles/importance.module.css";
 import {
   IconAvoidPenalties,
@@ -9,47 +8,81 @@ import {
   IconProductApproval,
 } from "./ImportanceIcons";
 
-type Item = {
-  title: string;
-  desc: string;
-  Icon: (props: React.SVGProps<SVGSVGElement>) => React.JSX.Element;
-};
+const ITEMS = [
+  {
+    no: "01",
+    tone: "blue",
+    title: "Legal to Sell",
+    desc: "Mandatory for products under BIS Quality Control Orders.",
+    Icon: IconLegalCompliance,
+  },
+  {
+    no: "02",
+    tone: "navy",
+    title: "Avoid Penalties",
+    desc: "Prevent fines, seized stock and product recalls.",
+    Icon: IconAvoidPenalties,
+  },
+  {
+    no: "03",
+    tone: "orange",
+    title: "Customs Clearance",
+    desc: "Imported notified goods need a valid approval at the port.",
+    Icon: IconProductApproval,
+  },
+  {
+    no: "04",
+    tone: "teal",
+    title: "Buyer Trust",
+    desc: "ISI and BIS marks reassure distributors and buyers.",
+    Icon: IconMarketTrust,
+  },
+  {
+    no: "05",
+    tone: "green",
+    title: "Marketplaces & Tenders",
+    desc: "Asked for by online marketplaces and OEM buyers.",
+    Icon: IconBusinessGrowth,
+  },
+] as const;
 
-const ITEMS: Item[] = [
-  { title: "Legal Compliance", desc: "Meet government regulations", Icon: IconLegalCompliance },
-  { title: "Avoid Penalties", desc: "Stay safe from fines & legal actions", Icon: IconAvoidPenalties },
-  { title: "Market Trust", desc: "Build customer confidence", Icon: IconMarketTrust },
-  { title: "Product Approval", desc: "Easy market entry & expansion", Icon: IconProductApproval },
-  { title: "Business Growth", desc: "Increase sales & brand value", Icon: IconBusinessGrowth },
-];
-
-const Importance = () => {
+export default function Importance() {
   return (
-    <section className={styles.section} aria-label="Why certification matters">
+    <section className={styles.section} aria-labelledby="home-importance-heading">
       <div className={styles.container}>
-        <div className={styles.headingWrap}>
-          <h2 className={`${styles.heading} ${playfair.className}`}>Why certification Matters</h2>
-          <div className={styles.underline} aria-hidden="true" />
+        <div className={styles.top}>
+          <div>
+            <p className={styles.kicker}>Why it matters</p>
+            <h2 id="home-importance-heading" className={styles.heading} data-home-display-heading="">
+              Why Product Certification
+              <br />
+              Matters <em>in India</em>
+              <span className={styles.underline} aria-hidden="true" />
+            </h2>
+          </div>
+          <p className={styles.intro}>
+            For a notified product, the approval decides whether it can be made, imported, listed or
+            sold at all. Getting it right the first time protects your launch date.
+          </p>
         </div>
 
-        <div className={styles.shell}>
-          <div className={styles.row} role="list">
-            {ITEMS.map((it) => (
-              <div key={it.title} className={styles.item} role="listitem" data-imp-card="true">
-                <div className={styles.icon} aria-hidden="true">
-                  <it.Icon />
-                </div>
-                <div className={styles.text}>
-                  <div className={styles.itemTitle}>{it.title}</div>
-                  <div className={styles.itemDesc}>{it.desc}</div>
-                </div>
+        <div className={styles.row} role="list">
+          {ITEMS.map((item) => (
+            <article
+              key={item.title}
+              className={`${styles.item} ${styles[`tone_${item.tone}`]}`}
+              role="listitem"
+            >
+              <span className={styles.num}>{item.no}</span>
+              <div className={styles.icon} aria-hidden="true">
+                <item.Icon />
               </div>
-            ))}
-          </div>
+              <h3 className={styles.itemTitle}>{item.title}</h3>
+              <p className={styles.itemDesc}>{item.desc}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Importance;
+}

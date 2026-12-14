@@ -2,7 +2,7 @@ import React from "react";
 import Image, { type StaticImageData } from "next/image";
 import styles from "@/styles/ads.module.css";
 import beeWork from "@/assests/ornatelogo/team-bee.jpg";
-import clientSite from "@/assests/ornatelogo/client-meet-v.jpg";
+import clientSite from "@/assests/ornatelogo/team.jpeg";
 import samples from "@/assests/ornatelogo/samples-room.jpg";
 import officeView from "@/assests/ornatelogo/office-view.jpg";
 import clientGroup from "@/assests/ornatelogo/client-group.jpg";
@@ -22,14 +22,14 @@ const SHOTS: Shot[] = [
     src: beeWork,
     alt: "BEE registration team at work in Noida",
     tag: "BEE",
-    caption: "Our BEE team at work",
+    caption: "bee operations team",
     area: "bee",
   },
   {
     src: clientSite,
     alt: "Ornate team on site with a client",
     tag: "Client",
-    caption: "On site with a client team",
+    caption: "on site visit inspection",
     area: "client",
   },
   {
@@ -50,7 +50,7 @@ const SHOTS: Shot[] = [
     src: clientGroup,
     alt: "Meeting a client team at their factory",
     tag: "Client",
-    caption: "Meeting a client's team at their factory",
+    caption: "client meeting at their factory",
     area: "group",
   },
   {
@@ -69,7 +69,11 @@ const SHOTS: Shot[] = [
   },
 ];
 
-export default function AdsInsideOrnate() {
+export default function AdsInsideOrnate({
+  bookHref = "#consultation-form",
+}: {
+  bookHref?: string;
+}) {
   return (
     <section className={styles.inside} aria-labelledby="ads-inside-heading">
       <div className={styles.insideInner}>
@@ -77,7 +81,7 @@ export default function AdsInsideOrnate() {
           <span aria-hidden="true" />
           Inside Ornate
         </p>
-        <h2 id="ads-inside-heading" className={styles.insideTitle}>
+        <h2 id="ads-inside-heading" className={styles.insideTitle} data-home-display-heading="">
           Real team, real samples, real client visits
         </h2>
         <p className={styles.insideLead}>
@@ -103,7 +107,7 @@ export default function AdsInsideOrnate() {
             <p>Office 1726, Astralis Tower, Sector 94, Noida, Uttar Pradesh</p>
           </div>
           <div className={styles.insideVisitActions}>
-            <a className={styles.insideBook} href="#consultation-form">
+            <a className={styles.insideBook} href={bookHref}>
               Book a Meeting
             </a>
             <a className={styles.insideCall} href="tel:+918800013897">

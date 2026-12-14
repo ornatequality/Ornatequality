@@ -1,8 +1,8 @@
 /* Footer — navy + gold, screenshot-matched, all-device responsive */
 .footer {
   --footer-bg: #031e5e;
-  --footer-gold: #ff9c08;
-  --footer-gold-bright: #ff9c08;
+  --footer-gold: #f97316;
+  --footer-gold-bright: #fb923c;
   --footer-text: #ffffff;
   --footer-text-soft: rgba(255, 255, 255, 0.9);
 

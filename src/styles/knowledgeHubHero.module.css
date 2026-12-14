@@ -51,7 +51,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #e88900;
+  color: #f97316;
 }
 
 .eyebrow::before {
@@ -59,7 +59,7 @@
   width: 18px;
   height: 2px;
   border-radius: 2px;
-  background: #e88900;
+  background: #f97316;
 }
 
 .title {

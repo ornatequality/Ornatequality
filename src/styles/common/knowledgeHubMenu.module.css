@@ -1,6 +1,6 @@
 .panel {
   --hero-navy: #001b3d;
-  --hero-gold: #ff9c08;
+  --hero-gold: #f97316;
   --hero-gray: #555555;
   --surface-warm: #faf7f2;
   --surface-hover: rgba(197, 157, 95, 0.14);
@@ -18,7 +18,7 @@
 
 .mobilePanel {
   --hero-navy: #001b3d;
-  --hero-gold: #ff9c08;
+  --hero-gold: #f97316;
   --hero-gray: #555555;
   --surface-warm: #faf7f2;
   --surface-hover: rgba(197, 157, 95, 0.14);

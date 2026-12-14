@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { playfair } from "@/lib/fonts";
 import styles from "../../styles/hero.module.css";
+import HomeNumbersBar from "@/components/Home/HomeNumbersBar";
 import heroImg from "../../assests/abtt.webp";
 import bisLogo from "@/assests/certi-img/BIS.webp";
 import beeLogo from "@/assests/certi-img/BEElogo.webp";
@@ -14,53 +15,6 @@ import {
   serviceHref,
   type MegaMenuIcon,
 } from "@/components/common/servicesMegaMenu.data";
-
-function IconShieldCheck(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M12 2 4 5.5V11c0 5.25 3.45 10.2 8 11 4.55-.8 8-5.75 8-11V5.5L12 2Zm-1 13.1-3.2-3.2 1.4-1.4L11 12.3l4.8-4.8 1.4 1.4L11 15.1Z"
-      />
-    </svg>
-  );
-}
-
-function IconUsers(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...props}>
-      <path
-        fill="currentColor"
-        d="M16 11a4 4 0 1 0-4-4 4 4 0 0 0 4 4ZM8 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm8 2c-3 0-6 1.5-6 4v3h12v-3c0-2.5-3-4-6-4ZM8 13c-2.65 0-5 1.2-5 3.2V20h6v-2.6c0-1.35.65-2.5 1.7-3.35A8.7 8.7 0 0 0 8 13Z"
-      />
-    </svg>
-  );
-}
-
-function IconGlobe(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...props}>
-      <path
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M12 21a9 9 0 1 0-9-9 9 9 0 0 0 9 9Zm0-18c2.6 2.7 2.6 15.3 0 18M3 12h18M5.5 7.5h13M5.5 16.5h13"
-      />
-    </svg>
-  );
-}
-
-function IconTarget(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...props}>
-      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.75" />
-      <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" strokeWidth="1.75" />
-      <circle cx="12" cy="12" r="1.8" fill="currentColor" />
-    </svg>
-  );
-}
 
 /** WhatsApp mark — white on brand green (parent sets background) */
 function IconWhatsApp(props: React.SVGProps<SVGSVGElement>) {
@@ -213,47 +167,7 @@ const Hero = () => {
       </div>
 
       <div className={styles.statsBar}>
-        <div className={styles.statsBarInner} role="list" aria-label="Company highlights">
-          <div className={styles.barStat} role="listitem">
-            <span className={styles.barStatIcon}>
-              <IconUsers />
-            </span>
-            <div className={styles.barStatText}>
-              <span className={styles.barStatValue}>15+</span>
-              <span className={styles.barStatLabel}>Years experience</span>
-            </div>
-          </div>
-
-          <div className={styles.barStat} role="listitem">
-            <span className={styles.barStatIcon}>
-              <IconShieldCheck />
-            </span>
-            <div className={styles.barStatText}>
-              <span className={styles.barStatValue}>1 Lakh+</span>
-              <span className={styles.barStatLabel}>Certifications delivered</span>
-            </div>
-          </div>
-
-          <div className={styles.barStat} role="listitem">
-            <span className={styles.barStatIcon}>
-              <IconGlobe />
-            </span>
-            <div className={styles.barStatText}>
-              <span className={styles.barStatValue}>500+</span>
-              <span className={styles.barStatLabel}>Global clients</span>
-            </div>
-          </div>
-
-          <div className={styles.barStat} role="listitem">
-            <span className={styles.barStatIcon}>
-              <IconTarget />
-            </span>
-            <div className={styles.barStatText}>
-              <span className={styles.barStatValue}>98%</span>
-              <span className={styles.barStatLabel}>Success rate</span>
-            </div>
-          </div>
-        </div>
+        <HomeNumbersBar embedded />
       </div>
     </section>
   );

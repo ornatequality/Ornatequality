@@ -2,7 +2,7 @@
 .panel {
   --menu-navy: #001b3d;
   --menu-blue: #0b57b5;
-  --menu-gold: #ff9c08;
+  --menu-gold: #f97316;
   --menu-muted: #5a6573;
 
   position: relative;
@@ -36,7 +36,7 @@
 .mobilePanel {
   --menu-navy: #001b3d;
   --menu-blue: #0b57b5;
-  --menu-gold: #ff9c08;
+  --menu-gold: #f97316;
   --menu-muted: #5a6573;
 
   position: relative;

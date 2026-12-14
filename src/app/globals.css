@@ -22,6 +22,8 @@
   --brand-blue-deep: #082f6b;
   --brand-red: #c41e3a;
   --brand-slate: #0a1b2b;
+  --brand-orange: #f97316;
+  --brand-orange-bright: #fb923c;
 
   /* Home About + matching sections (Services, etc.) */
   --about-section-accent: #e83b47;
@@ -214,6 +216,37 @@ body {
   line-height: 1.12;
   text-transform: lowercase;
   opacity: 1;
+}
+
+.home-page h2[data-home-display-heading],
+.home-page h2[data-home-display-heading][class] {
+  font-family: var(--font-body);
+  text-transform: none !important;
+  color: #0a1f44 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.home-page h2[data-home-display-heading]::first-letter {
+  font-size: inherit;
+  text-transform: none;
+}
+
+.home-page h2[data-furniture-heading],
+.home-page h2[data-furniture-heading][class] {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif !important;
+  font-weight: 700 !important;
+}
+
+.home-page h1 em,
+.home-page h2 em {
+  color: var(--brand-orange);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--brand-orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
 }
 
 

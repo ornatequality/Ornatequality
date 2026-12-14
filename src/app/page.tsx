@@ -8,9 +8,10 @@ const Services = dynamic(() => import("@/components/Home/Services"));
 const TrustProcess = dynamic(() => import("@/components/Home/TrustProcess"));
 const BlogSection = dynamic(() => import("@/components/Home/BlogSection"));
 const AdsBrandMarquee = dynamic(() => import("@/app/ads/sections/AdsBrandMarquee"));
+const AdsIndustries = dynamic(() => import("@/app/ads/sections/AdsIndustries"));
+const AdsInsideOrnate = dynamic(() => import("@/app/ads/sections/AdsInsideOrnate"));
 const ClientTestimonials = dynamic(() => import("@/components/Home/ClientTestimonials"));
 const Query = dynamic(() => import("@/components/Home/Query"));
-const Industries = dynamic(() => import("@/components/Home/Industries"));
 const Faq = dynamic(() => import("@/components/Home/Faq"));
 import { JsonLdList } from "@/components/seo/JsonLdScripts";
 import {
@@ -71,14 +72,15 @@ export default async function HomePage() {
         schemas={[homeWebPageSchema, homeFaqSchema, homeBreadcrumbSchema]}
       />
       <Hero />
+      <AdsBrandMarquee variant="leaders" />
       <About />
       <Importance />
       <Services />
       <TrustProcess />
+      <AdsIndustries ctaHref="#home-query" />
       <BlogSection posts={posts} />
-      <AdsBrandMarquee variant="home" />
       <ClientTestimonials variant="home" />
-      <Industries />
+      <AdsInsideOrnate bookHref="#home-query" />
       <Query />
       <Faq />
     </div>

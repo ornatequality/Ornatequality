@@ -3,8 +3,8 @@
   --svc-navy: #0f1d3a;
   --svc-ink: #1c2b4a;
   --svc-gray: #5d6778;
-  --svc-gold: #a8742a;
-  --svc-badge-text: #ffb547;
+  --svc-gold: #f97316;
+  --svc-badge-text: #fb923c;
   --svc-line: #e4e8f0;
   --svc-tag-bg: #e8f6ec;
   --svc-tag-text: #23874a;
@@ -183,7 +183,7 @@ p.eyebrow {
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #ffb547, #0f1d3a);
+  background: linear-gradient(90deg, #f97316, #0f1d3a);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);

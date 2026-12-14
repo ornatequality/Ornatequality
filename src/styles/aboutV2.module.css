@@ -68,7 +68,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #ff9c08;
+  color: #f97316;
 }
 
 .aboutHeroTitle {
@@ -243,7 +243,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #ff9c08;
+  color: #f97316;
 }
 
 .whoTitle {
@@ -256,7 +256,7 @@
 }
 
 .whoTitleAccent {
-  color: #ff9c08;
+  color: #f97316;
   font-weight: 700;
 }
 
@@ -321,7 +321,7 @@
   height: 40px;
   display: grid;
   place-items: center;
-  color: #f9ac38;
+  color: #f97316;
 }
 
 .aboutBarStatIcon svg {
@@ -679,7 +679,7 @@
 }
 
 .mvCardMission::before {
-  background: linear-gradient(90deg, #ff9c08 0%, #ffb84d 100%);
+  background: linear-gradient(90deg, #f97316 0%, #ffb84d 100%);
 }
 
 .mvCardVision::before {
@@ -725,7 +725,7 @@
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #ff9c08;
+  color: #f97316;
 }
 
 .mvBlockHead {
@@ -747,7 +747,7 @@
 }
 
 .mvIconMission {
-  background: linear-gradient(145deg, #ff9c08 0%, #e88a00 100%);
+  background: linear-gradient(145deg, #f97316 0%, #e88a00 100%);
   box-shadow: 0 6px 16px rgba(255, 156, 8, 0.32);
 }
 
@@ -865,7 +865,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #ff9c08;
+  color: #f97316;
 }
 
 /* Home Hero .title — scaled for section headline */
@@ -968,7 +968,7 @@
   gap: 10px;
   padding: 12px 18px;
   border-radius: 4px;
-  border: 1px solid #ff9c08;
+  border: 1px solid #f97316;
   background: #ffffff;
   color: #001b3d;
   font-size: 13px;
@@ -989,7 +989,7 @@
 .trustBar {
   --footer-text: rgba(255, 255, 255, 0.9);
   --footer-text-soft: rgba(255, 255, 255, 0.78);
-  --hero-gold: #ff9c08;
+  --hero-gold: #f97316;
 
   background: linear-gradient(165deg, #001b3d 0%, #041e5b 52%, #062a6e 100%);
   color: var(--footer-text);
@@ -1128,7 +1128,7 @@
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #ff9c08;
+  color: #f97316;
 }
 
 /* Home Hero .title — section scale */

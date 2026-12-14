@@ -1,587 +1,211 @@
-/* Trust + Process — two columns with vertical divider, contained layout */
 .section {
-  --hero-navy: #001b3d;
-  --hero-gold: #ff9c08;
-  --hero-gray: #555555;
-  --tp-deep: #041e5b;
-  --tp-blue: #0f5fa8;
-  --tp-banner: #e8f2fa;
-  --tp-divider: #d5dce8;
-
-  width: 100%;
-  max-width: 100vw;
-  overflow-x: clip;
-  background: #f8f9fc;
-  padding: clamp(48px, 5.5vw, 72px) 0 clamp(44px, 5vw, 64px);
+  --navy: #0a1f44;
+  --orange: #f97316;
+  --muted: #64748b;
+  background: #f6f8fb;
+  padding: clamp(42px, 6vw, 72px) 0;
 }
 
 .container {
-  max-width: min(100%, 1280px);
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 2.5vw, 24px);
-  min-width: 0;
+  padding: 0 clamp(18px, 4vw, 36px);
 }
 
-.grid {
+.top {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 0;
-  align-items: stretch;
-  min-width: 0;
-}
-
-/* —— Left column —— */
-.left {
-  min-width: 0;
-  padding-right: clamp(24px, 3vw, 40px);
-  border-right: 1px solid var(--tp-divider);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(16px, 3vw, 40px);
+  align-items: end;
+  margin-bottom: 32px;
 }
 
 .kicker {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
+  gap: 8px;
+  margin: 0 0 10px;
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--hero-gold);
+  color: var(--orange);
 }
 
-.kickerLine {
-  width: 28px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--hero-gold);
-  flex-shrink: 0;
-}
-
-.mainTitle {
-  margin: 0 0 4px;
-  font-size: clamp(28px, 2.8vw + 10px, 44px);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--hero-navy);
-}
-
-.subTitle {
-  margin: 0 0 18px;
-  font-size: clamp(22px, 2vw + 8px, 34px);
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--hero-navy);
-}
-
-.left .intro {
-  margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.65;
-  font-weight: 500;
-  color: var(--hero-gray);
-  max-width: 100%;
-}
-
-.featuresGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.2vw, 26px) clamp(20px, 2.5vw, 32px);
-  padding-top: clamp(10px, 2.2vw, 18px);
-  border-top: 1px solid rgba(10, 27, 43, 0.08);
-  min-width: 0;
-}
-
-.featureItem {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  min-width: 0;
-}
-
-.featureIcon {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
   border-radius: 999px;
-  display: grid;
-  place-items: center;
-  color: var(--hero-navy);
-  background: rgba(15, 95, 168, 0.08);
-  border: 1px solid rgba(15, 95, 168, 0.1);
+  background: var(--orange);
 }
 
-.featureBody {
-  min-width: 0;
-  flex: 1;
-}
-
-.featureTitle {
-  margin: 0 0 5px;
-  font-size: clamp(13.5px, 0.4vw + 12px, 15px);
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--hero-navy);
-  letter-spacing: -0.01em;
-}
-
-.featureBody .featureDesc {
+.heading {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.55;
-  font-weight: 500;
-  color: var(--hero-gray);
+  max-width: 11em;
+  font-size: clamp(28px, 2.6vw + 12px, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--navy);
 }
 
-/* —— Right column —— */
-.right {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(18px, 2vw, 24px);
-  padding-left: clamp(24px, 3vw, 40px);
+.heading em {
+  font-style: normal;
+  color: var(--navy);
 }
 
-.processBlock {
-  text-align: center;
-  min-width: 0;
-}
-
-.processBlock .processTitle {
-  margin: 0 0 8px;
-  font-size: clamp(20px, 1.2vw + 12px, 26px);
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--hero-navy);
-  text-transform: none;
-}
-
-.processUnderline {
+.underline {
   display: block;
-  width: 42px;
+  width: 132px;
   height: 3px;
-  margin: 0 auto 22px;
-  border-radius: 2px;
-  background: var(--hero-gold);
+  margin-top: 10px;
+  border-radius: 999px;
+  background: var(--orange);
 }
 
-/* 4-step cards — equal height, aligned headings */
-.processCardsWrap {
-  position: relative;
-  min-width: 0;
-  width: 100%;
-  padding-top: 4px;
+.intro {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  text-align: justify;
 }
 
-.processCards {
+.track {
   position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 12px);
-  align-items: stretch;
-  width: 100%;
-  min-width: 0;
+  gap: 16px;
 }
 
-.processCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0;
-  padding: 16px 10px 18px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid rgba(10, 27, 43, 0.07);
-  box-shadow: 0 6px 20px rgba(4, 30, 91, 0.07);
-  min-width: 0;
-  height: 100%;
-  min-height: 220px;
-}
-
-.processCardHead {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  flex-shrink: 0;
-  min-height: 82px;
-  margin-bottom: 12px;
-}
-
-.processCardTop {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  min-height: 28px;
-  align-items: center;
-}
-
-.stepBadgeBlue,
-.stepBadgeGold {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
-  box-shadow: 0 0 0 3px #ffffff;
-}
-
-.stepBadgeBlue {
-  background: linear-gradient(145deg, var(--tp-deep) 0%, var(--tp-blue) 100%);
-}
-
-.stepBadgeGold {
-  background: linear-gradient(145deg, #8b6914 0%, var(--hero-gold) 100%);
-}
-
-.stepIconWrap {
-  color: var(--hero-navy);
-  line-height: 0;
-  margin: 0;
-  opacity: 0.92;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-}
-
-.stepTitleBox {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  width: 100%;
-  min-height: calc(1.35em * 2 + 2px);
-  margin-bottom: 12px;
-  flex-shrink: 0;
-  padding: 0 2px;
-}
-
-.stepTitle {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0;
-  width: 100%;
-  font-size: clamp(11.5px, 0.35vw + 10px, 13px);
-  font-weight: 800;
-  line-height: 1.35;
-  color: var(--hero-navy);
-  text-wrap: balance;
-}
-
-.stepTitleLine {
-  display: block;
-  width: 100%;
-}
-
-.processCard .stepDesc {
-  margin: 0;
-  padding-top: 0;
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--hero-gray);
-  width: 100%;
-  max-width: 100%;
-  flex: 1 1 auto;
-  text-align: center;
-}
-
-/* Commitment banner — text left | building image right (crop baked-in text from asset) */
-.commitBanner {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  max-width: 100%;
-  min-height: 118px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(15, 95, 168, 0.1);
-  box-shadow: 0 8px 24px rgba(4, 30, 91, 0.06);
-  min-width: 0;
-  box-sizing: border-box;
-  background: #f3f9fd;
-}
-
-.commitText {
-  flex: 1 1 58%;
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.4vw, 14px);
-  min-width: 0;
-  padding: clamp(14px, 1.8vw, 18px) clamp(14px, 1.8vw, 20px);
-  box-sizing: border-box;
-  background: linear-gradient(100deg, #f6fbfe 0%, #edf5fb 70%, #e8f2fa 100%);
-}
-
-.commitShield {
-  flex-shrink: 0;
-  color: var(--hero-navy);
-  line-height: 0;
-  align-self: center;
-}
-
-.commitShield svg {
-  width: 24px;
-  height: 24px;
-}
-
-.commitCopy {
-  min-width: 0;
-  flex: 1;
-}
-
-.commitQuote {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 2px;
-  font-size: clamp(12px, 0.35vw + 11px, 14px);
-  line-height: 1.45;
-  font-weight: 700;
-  color: var(--hero-navy);
-  letter-spacing: -0.01em;
-}
-
-.commitQuote::after {
+.track::before {
   content: "";
-  display: block;
-  width: 32px;
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 36px;
   height: 2px;
-  margin-top: 8px;
-  border-radius: 1px;
-  background: rgba(0, 27, 61, 0.32);
+  background: #dbe4ef;
+  z-index: 0;
 }
 
-.commitQuoteLine {
-  display: block;
-}
-
-.commitImageWrap {
+.card {
   position: relative;
-  flex: 0 0 42%;
-  width: 42%;
-  max-width: 42%;
-  min-height: 118px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: #c5d9e8;
+  z-index: 1;
+  display: block;
+  background: #fff;
+  border: 1px solid #e8eef5;
+  border-radius: 18px;
+  padding: 22px 18px 24px;
+  box-shadow: 0 12px 28px rgba(15, 40, 80, 0.06);
+  min-height: 220px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
-.commitImage {
-  object-fit: cover;
-  object-position: center center;
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 36px rgba(15, 40, 80, 0.14);
 }
 
-/* Certification logos row */
-.certLogos {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: clamp(4px, 0.8vw, 10px);
-  align-items: end;
-  padding-top: 4px;
-  min-width: 0;
-  width: 100%;
+.tone_navy {
+  background: linear-gradient(180deg, #fff 62%, #eef2ff 100%);
+  border-color: #dbe4f5;
 }
 
-.certLogoItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
+.tone_navy .num {
+  background: #0a1e4d;
 }
 
-.certLogoImgWrap {
-  width: 40px;
-  height: 40px;
+.tone_orange {
+  background: linear-gradient(180deg, #fff 58%, #fff7ed 100%);
+  border-color: #fed7aa;
+}
+
+.tone_orange .num {
+  background: #f97316;
+}
+
+.tone_teal {
+  background: linear-gradient(180deg, #fff 58%, #ecfeff 100%);
+  border-color: #a5f3fc;
+}
+
+.tone_teal .num {
+  background: #0d9488;
+}
+
+.tone_green {
+  background: linear-gradient(180deg, #fff 58%, #f0fdf4 100%);
+  border-color: #bbf7d0;
+}
+
+.tone_green .num {
+  background: #16a34a;
+}
+
+.num {
   display: grid;
   place-items: center;
-}
-
-.certLogoImg {
-  width: auto;
-  height: auto;
-  max-width: 36px;
-  max-height: 36px;
-  object-fit: contain;
-}
-
-.certLogoFallback {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  font-size: 9px;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #0a1e4d;
+  color: #fff;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.04em;
-  color: var(--hero-navy);
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(10, 27, 43, 0.1);
 }
 
-.certLogoLabel {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--hero-navy);
-  text-align: center;
-  line-height: 1.2;
-  word-break: break-word;
+.title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy);
 }
 
-@media (max-width: 1100px) {
-  .grid {
+.desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .top {
     grid-template-columns: 1fr;
-    gap: 0;
   }
 
-  .left {
-    padding-right: 0;
-    border-right: none;
-    padding-bottom: 28px;
-    border-bottom: 1px solid var(--tp-divider);
+  .track {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .right {
-    padding-left: 0;
-    padding-top: 28px;
-  }
-
-  .processCards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .commitImageWrap {
-    flex: 0 0 40%;
-    width: 40%;
-    max-width: 40%;
+  .track::before {
+    display: none;
   }
 }
 
-@media (max-width: 700px) {
-  .section {
-    padding: 36px 0 40px;
-  }
-
-  .container {
-    padding: 0 16px;
-  }
-
-  .kicker {
-    font-size: 10px;
-    margin-bottom: 10px;
-  }
-
-  .mainTitle {
-    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
-  }
-
-  .subTitle {
-    font-size: clamp(1.15rem, 4.5vw, 1.4rem);
-    margin-bottom: 14px;
-  }
-
-  .left .intro {
-    font-size: 13px;
-    line-height: 1.65;
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
-  }
-
-  .featuresGrid {
+@media (max-width: 560px) {
+  .track {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 
-  .featureTitle {
-    font-size: clamp(14px, 3.8vw, 16px);
-  }
-
-  .featureBody .featureDesc {
-    font-size: 12px;
-    text-align: justify;
-    text-justify: inter-word;
-  }
-
-  .processCards {
-    grid-template-columns: 1fr;
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .processCard {
+  .card {
     min-height: 0;
   }
-
-  .stepTitleLine {
-    white-space: normal;
-  }
-
-  .commitBanner {
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .commitText {
-    flex: none;
-    width: 100%;
-    padding: 14px 16px;
-    gap: 10px;
-    border-bottom: none;
-  }
-
-  .commitQuote {
-    font-size: 13px;
-  }
-
-  .commitImageWrap {
-    flex: none;
-    width: 100%;
-    max-width: 100%;
-    min-height: 108px;
-  }
-
-  .commitImage {
-    object-position: center center;
-  }
-
-  .certLogos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 16px;
-  }
 }
 
-@media (max-width: 420px) {
-  .certLogoImgWrap {
-    width: 34px;
-    height: 34px;
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
   }
 
-  .certLogoImg {
-    max-width: 30px;
-    max-height: 30px;
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
   }
 }
-
-

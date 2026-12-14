@@ -1,6 +1,6 @@
 /* Header */
 .header {
-  --header-nav-gold:#ff9c08;
+  --header-nav-gold:#f97316;
 
   position: sticky;
   top: var(--topbar-height, 48px);

@@ -25,6 +25,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <WhatsAppButton />
       <ConsultationPopupGate />
       <CookieConsent />
+      
       <Footer />
     </>
   );

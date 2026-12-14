@@ -45,7 +45,6 @@ type Brand = { id: string; name: string; src: StaticImageData };
 const ROW_ONE: Brand[] = [
   { id: "flipkart", name: "Flipkart", src: flipkart },
   { id: "hitachi", name: "Hitachi", src: hitachi },
-  { id: "hyundai", name: "Hyundai", src: hyundai },
   { id: "intex", name: "Intex", src: intex },
   { id: "koryo", name: "Koryo", src: koryo },
   { id: "ks", name: "KS", src: ks },
@@ -54,6 +53,7 @@ const ROW_ONE: Brand[] = [
   { id: "realme", name: "realme", src: realme },
   { id: "adani", name: "Adani", src: adani },
   { id: "amazon-basics", name: "Amazon Basics", src: amazonBasics },
+  { id: "hyundai", name: "Hyundai", src: hyundai },
   { id: "aiwa", name: "Aiwa", src: aiwa },
   { id: "bpl", name: "BPL", src: bpl },
   { id: "clarion", name: "Clarion", src: clarion },
@@ -122,16 +122,39 @@ function BrandTrack({
 export default function AdsBrandMarquee({
   variant = "ads",
 }: {
-  variant?: "ads" | "home";
+  variant?: "ads" | "home" | "leaders";
 }) {
   const isHome = variant === "home";
+  const isLeaders = variant === "leaders";
+  const allBrands = [...ROW_ONE, ...ROW_TWO];
 
   return (
     <section
-      className={isHome ? `${styles.brandStrip} ${styles.brandStripHome}` : styles.brandStrip}
-      aria-labelledby={isHome ? "home-brands-heading" : "ads-brands-heading"}
+      className={
+        isLeaders
+          ? `${styles.brandStrip} ${styles.brandLeaders}`
+          : isHome
+            ? `${styles.brandStrip} ${styles.brandStripHome}`
+            : styles.brandStrip
+      }
+      aria-labelledby={
+        isLeaders ? "home-leaders-heading" : isHome ? "home-brands-heading" : "ads-brands-heading"
+      }
     >
-      {isHome ? (
+      {isLeaders ? (
+        <div className={styles.brandLeadersHead}>
+          <p className={styles.brandLeadersBadge}>
+            <span aria-hidden="true" />
+            35+ brands work with us
+          </p>
+          <h2 id="home-leaders-heading" className={styles.brandLeadersTitle} data-home-display-heading="">
+            Trusted by <em>industry leaders</em> across India
+          </h2>
+          <p className={styles.brandLeadersSub}>
+            Manufacturers, importers and e-commerce sellers who get their approvals through Ornate.
+          </p>
+        </div>
+      ) : isHome ? (
         <div className={vc.container}>
           <div className={vc.headingBlock}>
             <h2
@@ -156,10 +179,14 @@ export default function AdsBrandMarquee({
         </h2>
       )}
 
-      <div className={isHome ? styles.brandHomeTracks : undefined}>
-        <BrandTrack brands={ROW_ONE} stripId="r1" />
-        <BrandTrack brands={ROW_TWO} stripId="r2" reverse />
-      </div>
+      {isLeaders ? (
+        <BrandTrack brands={allBrands} stripId="leaders" />
+      ) : (
+        <div className={isHome ? styles.brandHomeTracks : undefined}>
+          <BrandTrack brands={ROW_ONE} stripId="r1" />
+          <BrandTrack brands={ROW_TWO} stripId="r2" reverse />
+        </div>
+      )}
     </section>
   );
 }
