@@ -38,7 +38,17 @@ const FAQS = [
   },
 ] as const;
 
-export default function AdsFaq() {
+export default function AdsFaq({
+  items = FAQS,
+  title = (
+    <>
+      Before you get <em>started</em>
+    </>
+  ),
+}: {
+  items?: readonly { q: string; a: string }[];
+  title?: React.ReactNode;
+} = {}) {
   const [open, setOpen] = useState(0);
 
   return (
@@ -50,12 +60,12 @@ export default function AdsFaq() {
             Questions
           </p>
           <h2 id="ads-faq-heading" className={styles.faqTitle}>
-            Before you get <em>started</em>
+            {title}
           </h2>
         </div>
 
         <div className={styles.faqList}>
-          {FAQS.map((item, index) => {
+          {items.map((item, index) => {
             const isOpen = open === index;
             return (
               <div

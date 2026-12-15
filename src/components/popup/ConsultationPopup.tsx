@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { playfair } from "@/lib/fonts";
 import { parseApiResponse } from "@/lib/parseApiResponse";
@@ -201,7 +202,10 @@ function IconLock(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+const POPUP_SEEN_KEY = "oq-consult-popup-seen";
+
 export default function ConsultationPopup() {
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -221,13 +225,26 @@ export default function ConsultationPopup() {
 
   useEffect(() => {
     if (!mounted || open || isSubmitted || status === "loading") return;
+    if (pathname?.startsWith("/lp/") || pathname?.startsWith("/admin")) return;
+
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(POPUP_SEEN_KEY) === "1";
+    } catch {
+      seen = false;
+    }
 
     const timer = window.setTimeout(() => {
       setOpen(true);
-    }, 30000);
+      try {
+        sessionStorage.setItem(POPUP_SEEN_KEY, "1");
+      } catch {
+        /* ignore */
+      }
+    }, seen ? 30000 : 0);
 
     return () => window.clearTimeout(timer);
-  }, [mounted, open, isSubmitted, status]);
+  }, [mounted, open, isSubmitted, status, pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -331,7 +348,7 @@ export default function ConsultationPopup() {
             <div className={styles.leftMain}>
               <div className={styles.leftContent}>
                 <div className={styles.logoWrap}>
-                  <Image src={logo} alt="Ornate Quality Services" priority className={styles.logo} />
+                  <Image src={logo} alt="Ornate Quality Services" className={styles.logo} />
                 </div>
 
                 <span className={styles.consultLabel}>
@@ -371,7 +388,6 @@ export default function ConsultationPopup() {
                   fill
                   sizes="320px"
                   className={styles.buildingImg}
-                  priority
                 />
                 <div className={styles.trustSeal} aria-hidden="true">
                   <Image

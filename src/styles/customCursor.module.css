@@ -1,0 +1,65 @@
+.ring,
+.dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.ring {
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  margin-top: -10px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+}
+
+.ringInner,
+.dotInner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform: scale(var(--cursor-scale, 1));
+  transition: transform 180ms ease;
+}
+
+.ringInner {
+  border: 1.5px solid #f97316;
+  background: transparent;
+}
+
+.dotInner {
+  background: #f97316;
+  box-shadow: 0 0 8px #f97316;
+}
+
+:global(html.cursor-whatsapp) .ringInner {
+  border-color: #25d366;
+}
+
+:global(html.cursor-whatsapp) .dotInner {
+  background: #25d366;
+  box-shadow: 0 0 10px #25d366;
+}
+
+:global(html.cursor-on) .ring,
+:global(html.cursor-on) .dot {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .ring,
+  .dot {
+    display: none !important;
+  }
+}

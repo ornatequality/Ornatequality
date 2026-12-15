@@ -12,6 +12,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith("/admin");
   const isEnquiries = pathname?.startsWith("/enquiries");
+  const isAdsLp = pathname?.startsWith("/lp/");
 
   if (isAdmin || isEnquiries) {
     return <>{children}</>;
@@ -23,9 +24,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <Header />
       <main className="site-main flex-1 w-full bg-white">{children}</main>
       <WhatsAppButton />
-      <ConsultationPopupGate />
+      {isAdsLp ? null : <ConsultationPopupGate />}
       <CookieConsent />
-      
       <Footer />
     </>
   );

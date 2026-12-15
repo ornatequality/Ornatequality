@@ -5,10 +5,23 @@ import { playfair } from "@/lib/fonts";
 import styles from "../../styles/hero.module.css";
 import HomeNumbersBar from "@/components/Home/HomeNumbersBar";
 import heroImg from "../../assests/abtt.webp";
-import bisLogo from "@/assests/certi-img/BIS.webp";
-import beeLogo from "@/assests/certi-img/BEElogo.webp";
-import eprLogo from "@/assests/certi-img/epr-icon.webp";
+import bisLogo from "@/assests/serviceslogo/bis.webp";
+import isiLogo from "@/assests/serviceslogo/isi.webp";
+import fmcsLogo from "@/assests/serviceslogo/fmcs.webp";
+import beeLogo from "@/assests/serviceslogo/bee.webp";
+import eprLogo from "@/assests/serviceslogo/epr.webp";
 import wpcLogo from "@/assests/certi-img/wpc.webp";
+import tecLogo from "@/assests/serviceslogo/tec.webp";
+import lmpcLogo from "@/assests/serviceslogo/lmpc.webp";
+import isoLogo from "@/assests/serviceslogo/iso.webp";
+import ceLogo from "@/assests/serviceslogo/ce.webp";
+import fssaiLogo from "@/assests/serviceslogo/fssai.webp";
+import nablLogo from "@/assests/serviceslogo/nabl.webp";
+import gemLogo from "@/assests/serviceslogo/gem.webp";
+import iecLogo from "@/assests/serviceslogo/iec.webp";
+import pesoLogo from "@/assests/serviceslogo/peso.webp";
+import rohsLogo from "@/assests/serviceslogo/rohs.webp";
+import trademarkLogo from "@/assests/certi-img/trademark.webp";
 import {
   SERVICE_PAGE_ANCHORS,
   SERVICE_ROUTES,
@@ -33,15 +46,24 @@ const WHATSAPP_HREF =
   encodeURIComponent("Hi, I'd like to speak with an expert at Ornate Quality.");
 
 const HERO_CERTIFICATIONS = [
-  { name: "BIS", href: SERVICE_ROUTES.bisCrs, icon: { type: "image", src: bisLogo, alt: "BIS certification" } },
-  { name: "WPC", href: SERVICE_ROUTES.wpc, icon: { type: "image", src: wpcLogo, alt: "WPC approval" } },
-  { name: "BEE", href: SERVICE_ROUTES.bee, icon: { type: "image", src: beeLogo, alt: "BEE registration" } },
-  { name: "EPR", href: "/services/epr-registration", icon: { type: "image", src: eprLogo, alt: "EPR registration" } },
-  {
-    name: "CE",
-    href: SERVICE_ROUTES.ce,
-    icon: { type: "glyph", glyph: "CE", tone: "blue" },
-  },
+  { name: "BIS", href: SERVICE_ROUTES.bisCertification, icon: { type: "image", src: bisLogo, alt: "BIS" } },
+  { name: "ISI", href: SERVICE_ROUTES.bisIsi, icon: { type: "image", src: isiLogo, alt: "ISI Mark" } },
+  { name: "CRS", href: SERVICE_ROUTES.bisCrs, icon: { type: "image", src: bisLogo, alt: "BIS CRS" } },
+  { name: "FMCS", href: SERVICE_ROUTES.bisFmcs, icon: { type: "image", src: fmcsLogo, alt: "FMCS" } },
+  { name: "BEE", href: SERVICE_ROUTES.bee, icon: { type: "image", src: beeLogo, alt: "BEE" } },
+  { name: "EPR", href: SERVICE_ROUTES.epr, icon: { type: "image", src: eprLogo, alt: "EPR" } },
+  { name: "WPC", href: SERVICE_ROUTES.wpc, icon: { type: "image", src: wpcLogo, alt: "WPC" } },
+  { name: "TEC", href: SERVICE_ROUTES.tec, icon: { type: "image", src: tecLogo, alt: "TEC" } },
+  { name: "LMPC", href: SERVICE_ROUTES.lmpc, icon: { type: "image", src: lmpcLogo, alt: "LMPC" } },
+  { name: "ISO", href: SERVICE_ROUTES.iso, icon: { type: "image", src: isoLogo, alt: "ISO" } },
+  { name: "CE", href: SERVICE_ROUTES.ce, icon: { type: "image", src: ceLogo, alt: "CE" } },
+  { name: "FSSAI", href: SERVICE_ROUTES.fssai, icon: { type: "image", src: fssaiLogo, alt: "FSSAI" } },
+  { name: "NABL", href: SERVICE_ROUTES.nabl, icon: { type: "image", src: nablLogo, alt: "NABL" } },
+  { name: "GeM", href: SERVICE_ROUTES.gem, icon: { type: "image", src: gemLogo, alt: "GeM" } },
+  { name: "IEC", href: SERVICE_ROUTES.iec, icon: { type: "image", src: iecLogo, alt: "IEC" } },
+  { name: "PESO", href: SERVICE_ROUTES.pesoCcoe, icon: { type: "image", src: pesoLogo, alt: "PESO" } },
+  { name: "RoHS", href: SERVICE_ROUTES.rohs, icon: { type: "image", src: rohsLogo, alt: "RoHS" } },
+  { name: "Trademark", href: SERVICE_ROUTES.trademark, icon: { type: "image", src: trademarkLogo, alt: "Trademark" } },
 ] as const satisfies ReadonlyArray<{
   name: string;
   href: string;
@@ -135,6 +157,7 @@ const Hero = () => {
                 href={WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cursor="whatsapp"
               >
                 <span className={styles.waIconWrap} aria-hidden="true">
                   <IconWhatsApp width={22} height={22} />

@@ -13,8 +13,8 @@
 .modal {
   --navy: #0b1c3f;
   --navy-dark: #061633;
-  --gold: #b88e44;
-  --gold-bright: #c5a059;
+  --gold: #f97316;
+  --gold-bright: #fb923c;
   --cream: #f4f1ea;
 
   position: relative;
@@ -308,7 +308,7 @@
   display: grid;
   place-items: center;
   color: var(--navy);
-  background: linear-gradient(180deg, #f3d27a, var(--gold));
+  background: linear-gradient(180deg, #fdba74, var(--gold));
 }
 
 .partnerBandCopy,

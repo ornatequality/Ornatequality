@@ -39,7 +39,6 @@ export default function TrustProcess() {
               Our 4-Step
               <br />
               <em>Certification</em> Process
-              <span className={styles.underline} aria-hidden="true" />
             </h2>
           </div>
           <p className={styles.intro}>

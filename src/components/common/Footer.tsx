@@ -11,6 +11,7 @@ import {
   SITE_EMAIL_MARKETING,
   SITE_SOCIAL,
 } from "@/lib/site";
+import { serviceHref, servicesMegaMenuColumns } from "@/components/common/servicesMegaMenu.data";
 import styles from "../../styles/common/footer.module.css";
 import logo from "../../assests/logo-footer-white.webp";
 
@@ -21,12 +22,20 @@ const QUICK_LINKS = [
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
-const SERVICE_LINKS = [
-  { label: "BIS Certification", href: "/services/bis-certification" },
-  { label: "WPC Approval", href: "/services/wpc-eta-approval" },
-  { label: "TEC Certification", href: "/services/tec-certification" },
-  { label: "LMPC Registration", href: "/services/lmpc-registration" },
-] as const;
+function serviceShortLabel(label: string) {
+  return label
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\s*\|\s*.+$/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const SERVICE_LINKS = servicesMegaMenuColumns.flatMap((column) =>
+  column.items.map((item) => ({
+    label: serviceShortLabel(item.label),
+    href: serviceHref(item.slug),
+  })),
+);
 
 const GOVERNMENT_LINKS = [
   { label: "BIS", href: "https://www.bis.gov.in/" },
@@ -277,20 +286,22 @@ const Footer = () => {
             </ul>
           </nav>
 
-          <nav className={styles.linksCol} aria-label="Our services">
+          <nav className={`${styles.linksCol} ${styles.servicesCol}`} aria-label="Our services">
             <div className={styles.colTitle}>Our Services</div>
-            <ul className={styles.linkList}>
-              {SERVICE_LINKS.map(({ label, href }) => (
-                <li key={label}>
-                  <Link className={styles.link} href={href}>
-                    <span className={styles.linkIcon} aria-hidden="true">
-                      <IconCheckCircle />
-                    </span>
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className={styles.tickerViewport}>
+              <ul className={styles.tickerTrack}>
+                {[...SERVICE_LINKS, ...SERVICE_LINKS].map(({ label, href }, index) => (
+                  <li key={`${href}-${index}`}>
+                    <Link className={styles.link} href={href}>
+                      <span className={styles.linkIcon} aria-hidden="true">
+                        <IconCheckCircle />
+                      </span>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
 
           <nav className={`${styles.linksCol} ${styles.govCol}`} aria-label="Government links">

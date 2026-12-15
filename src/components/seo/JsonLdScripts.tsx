@@ -21,7 +21,12 @@ function schemaScriptId(schema: object, index: number) {
 
 export function JsonLdScripts({ extra = [] }: JsonLdScriptsProps) {
   const pathname = usePathname();
-  if (pathname === "/lp/compliance-services") {
+  if (
+    pathname === "/lp/compliance-services" ||
+    pathname === "/lp/epr-registration" ||
+    pathname === "/lp/bee-registration" ||
+    pathname === "/lp/bis-certification"
+  ) {
     return null;
   }
 

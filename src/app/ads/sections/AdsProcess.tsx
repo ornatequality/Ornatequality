@@ -29,7 +29,17 @@ const STEPS = [
   },
 ] as const;
 
-export default function AdsProcess() {
+export default function AdsProcess({
+  title = (
+    <>
+      One process for <em>every service</em>
+    </>
+  ),
+  steps = STEPS,
+}: {
+  title?: React.ReactNode;
+  steps?: readonly { no: number; title: string; desc: string }[];
+} = {}) {
   return (
     <section className={styles.howSection} aria-labelledby="ads-how-heading">
       <div className={styles.howInner}>
@@ -38,14 +48,18 @@ export default function AdsProcess() {
           How it works
         </p>
         <h2 id="ads-how-heading" className={styles.howTitle}>
-          One process for <em>every service</em>
+          {title}
         </h2>
 
         <ol className={styles.howTrack}>
-          {STEPS.map(({ no, title, desc }) => (
-            <li key={no} className={styles.howStep} data-last={no === 5 ? "true" : undefined}>
+          {steps.map(({ no, title: stepTitle, desc }, index) => (
+            <li
+              key={no}
+              className={styles.howStep}
+              data-last={index === steps.length - 1 ? "true" : undefined}
+            >
               <span className={styles.howNum}>{no}</span>
-              <h3>{title}</h3>
+              <h3>{stepTitle}</h3>
               <p>{desc}</p>
             </li>
           ))}

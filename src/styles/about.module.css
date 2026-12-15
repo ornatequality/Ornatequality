@@ -250,30 +250,51 @@
 }
 
 .quote {
+  position: relative;
   margin: 18px 0 22px;
-  padding: 16px 18px;
-  border: 1px solid #e8eef6;
-  border-radius: 16px;
-  background: #f8fafc;
-  color: #0a1633;
+  padding: 18px 20px 16px 48px;
+  border: 1px solid #fde7d4;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff8f3 0%, #fff 72%);
+  color: #475569;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.7;
   text-align: justify;
+}
+
+.quoteMark {
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 700;
+  color: #f97316;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.quote p {
+  margin: 0 0 10px;
 }
 
 .quote strong {
   color: var(--navy);
+  font-weight: 800;
 }
 
 .quote a {
-  color: var(--blue);
+  display: inline-block;
+  color: #f97316;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: #f97316;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
 }
 
 .timeline {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin: 0 0 22px;
   position: relative;
@@ -307,7 +328,7 @@
   }
   70%,
   100% {
-    width: 84%;
+    width: 76%;
   }
 }
 
@@ -343,7 +364,11 @@
 }
 
 .timeItem:nth-child(4) i {
-  animation-delay: 3.2s;
+  animation-delay: 2.9s;
+}
+
+.timeItem:nth-child(5) i {
+  animation-delay: 3.6s;
 }
 
 @keyframes timeline-dot {
@@ -376,7 +401,7 @@
   }
 
   .timeline::after {
-    width: 84%;
+    width: 76%;
   }
 }
 

@@ -189,7 +189,7 @@ p.tagline {
   align-items: center;
   width: max-content;
   background: transparent;
-  animation: hero-cert-marquee 28s linear infinite;
+  animation: hero-cert-marquee 42s linear infinite;
   will-change: transform;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
@@ -322,7 +322,14 @@ p.tagline {
 
 .secondaryBtn:hover {
   transform: translateY(-1px);
-  background: rgba(197, 157, 95, 0.06);
+  background: #25d366;
+  border-color: #25d366;
+  color: #fff;
+}
+
+.secondaryBtn:hover .waIconWrap,
+.secondaryBtn:hover .btnArrowMuted {
+  color: #fff;
 }
 
 .waIconWrap {

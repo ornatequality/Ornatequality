@@ -177,6 +177,55 @@
   gap: 4px;
 }
 
+.servicesCol {
+  min-width: 0;
+}
+
+.tickerViewport {
+  height: 168px;
+  overflow: hidden;
+  mask-image: linear-gradient(#0000, #000 14%, #000 86%, #0000);
+}
+
+.tickerTrack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  animation: footerServices 32s linear infinite;
+}
+
+.tickerTrack:hover {
+  animation-play-state: paused;
+}
+
+@keyframes footerServices {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tickerViewport {
+    height: auto;
+    max-height: 220px;
+    overflow: auto;
+    mask-image: none;
+  }
+
+  .tickerTrack {
+    animation: none;
+  }
+
+  .tickerTrack li:nth-child(n + 12) {
+    display: none;
+  }
+}
+
 .link {
   display: inline-flex;
   align-items: center;

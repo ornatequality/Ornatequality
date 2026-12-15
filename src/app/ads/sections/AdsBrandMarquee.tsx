@@ -18,7 +18,6 @@ import flipkart from "@/assests/clientbrandlogo/flipkart.png";
 import haier from "@/assests/clientbrandlogo/haier.png";
 import hitachi from "@/assests/clientbrandlogo/hitachi.png";
 import homified from "@/assests/clientbrandlogo/homified.png";
-import hyundai from "@/assests/clientbrandlogo/hyundai.png";
 import ibell from "@/assests/clientbrandlogo/ibell.png";
 import intex from "@/assests/clientbrandlogo/intex.png";
 import itel from "@/assests/clientbrandlogo/itel.png";
@@ -53,7 +52,6 @@ const ROW_ONE: Brand[] = [
   { id: "realme", name: "realme", src: realme },
   { id: "adani", name: "Adani", src: adani },
   { id: "amazon-basics", name: "Amazon Basics", src: amazonBasics },
-  { id: "hyundai", name: "Hyundai", src: hyundai },
   { id: "aiwa", name: "Aiwa", src: aiwa },
   { id: "bpl", name: "BPL", src: bpl },
   { id: "clarion", name: "Clarion", src: clarion },

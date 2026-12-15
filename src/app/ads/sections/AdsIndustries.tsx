@@ -162,7 +162,7 @@ export default function AdsIndustries({
             Industries we serve
           </p>
           <h2
-            id="ads-industries-heading"
+          id="ads-industries-heading"
             className={`${styles.indTitle} ${playfair.className}`}
             data-home-display-heading=""
             data-furniture-heading=""
@@ -222,7 +222,7 @@ export default function AdsIndustries({
                 </small>
               )}
             </div>
-          </div>
+              </div>
 
           {NODES.map((node, index) => (
             <button

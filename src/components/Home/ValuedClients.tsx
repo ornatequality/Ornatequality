@@ -7,7 +7,6 @@ import flipkart from "@/assests/clientslogo/Flipkart.webp";
 import croma from "@/assests/clientslogo/Croma.webp";
 import hitachi from "@/assests/clientslogo/Hitachi.webp";
 import asianet from "@/assests/clientslogo/Aisanet.webp";
-import hyundai from "@/assests/clientslogo/Hyundai.webp";
 import reliance from "@/assests/clientslogo/Reliance-digital.webp";
 import tseries from "@/assests/clientslogo/tseries.webp";
 import nokia from "@/assests/clientslogo/Nokia.webp";
@@ -32,7 +31,6 @@ const CLIENTS = [
   { id: "croma", name: "Croma", src: croma },
   { id: "hitachi", name: "Hitachi", src: hitachi },
   { id: "asianet", name: "Asianet", src: asianet },
-  { id: "hyundai", name: "Hyundai", src: hyundai },
   { id: "reliance", name: "Reliance Digital", src: reliance },
   { id: "tseries", name: "T-Series", src: tseries },
   { id: "nokia", name: "Nokia", src: nokia },

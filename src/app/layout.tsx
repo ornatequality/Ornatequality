@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+import CustomCursor from "@/components/common/CustomCursor";
 import RouteScrollReset from "@/components/common/RouteScrollReset";
 import SiteChrome from "@/components/common/SiteChrome";
 import { JsonLdScripts } from "@/components/seo/JsonLdScripts";
@@ -146,6 +147,7 @@ export default function RootLayout({
         <JsonLdScripts />
         <GoogleTagManagerBody />
         <RouteScrollReset />
+        <CustomCursor />
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>

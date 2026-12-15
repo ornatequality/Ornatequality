@@ -17,8 +17,13 @@ export const SCHEME_OPTIONS = [
 type FormStatus = "idle" | "loading" | "success" | "error";
 
 type BisLpFormProps = {
-  scheme: string;
+  scheme?: string;
   product?: string;
+  source?: string;
+  serviceLabel?: string;
+  serviceOptions?: readonly string[];
+  successText?: string;
+  analyticsPageType?: string;
 };
 
 function RequiredMark() {
@@ -29,7 +34,15 @@ function RequiredMark() {
   );
 }
 
-export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
+export default function BisLpForm({
+  scheme = "Not sure",
+  product = "",
+  source = LP_SOURCE,
+  serviceLabel = "BIS scheme",
+  serviceOptions = SCHEME_OPTIONS,
+  successText = "Thank you. We will confirm the right BIS scheme for your product and share a roadmap shortly.",
+  analyticsPageType = "lp_bis",
+}: BisLpFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [submitError, setSubmitError] = useState("");
   const [schemeValue, setSchemeValue] = useState(scheme);
@@ -67,7 +80,7 @@ export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
           phone,
           city,
           message: `Product: ${productName}. Scheme: ${selectedScheme}.`,
-          source: LP_SOURCE,
+          source,
           service: selectedScheme,
         }),
       });
@@ -88,7 +101,7 @@ export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
       setProductValue("");
       setSchemeValue("Not sure");
       setStatus("success");
-      pushGenerateLeadEvent({ page_type: "lp_bis" });
+      pushGenerateLeadEvent({ page_type: analyticsPageType });
     } catch (error) {
       setStatus("error");
       setSubmitError(error instanceof Error ? error.message : "Something went wrong.");
@@ -100,8 +113,7 @@ export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
       <div className={styles.formSuccess} role="status">
         <p className={styles.formSuccessTitle}>Request received</p>
         <p className={styles.formSuccessText}>
-          Thank you. We will confirm the right BIS scheme for your product and
-          share a roadmap shortly.
+          {successText}
         </p>
       </div>
     );
@@ -174,10 +186,7 @@ export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
         </label>
       </div>
       <label className={styles.field}>
-        <span className={styles.fieldLabel}>
-          Product name
-          <RequiredMark />
-        </span>
+        <span className={styles.fieldLabel}>Product name</span>
         <input
           className={styles.input}
           type="text"
@@ -190,7 +199,7 @@ export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
       </label>
       <label className={styles.field}>
         <span className={styles.fieldLabel}>
-          BIS scheme
+          {serviceLabel}
           <RequiredMark />
         </span>
         <select
@@ -200,7 +209,7 @@ export default function BisLpForm({ scheme, product = "" }: BisLpFormProps) {
           value={schemeValue}
           onChange={(event) => setSchemeValue(event.target.value)}
         >
-          {SCHEME_OPTIONS.map((option) => (
+          {serviceOptions.map((option) => (
             <option key={option} value={option}>
               {option}
             </option>

@@ -10,6 +10,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className={styles.whatsappBtn}
+      data-cursor="whatsapp"
     >
       <FaWhatsapp />
     </a>

@@ -70,10 +70,15 @@ export default function About() {
               first call to the final certificate.
             </p>
             <blockquote className={styles.quote}>
-              <strong>Chetan Sharma</strong> is a Director of Ornate Quality Services and leads the
-              team from our office at Astralis Tower, Sector 94, Noida. Under his direction, Ornate
-              has grown into a team that serves brands across India and abroad, built on transparency,
-              precision and client success.{" "}
+              <span className={styles.quoteMark} aria-hidden="true">
+                “
+              </span>
+              <p>
+                <strong>Chetan Sharma</strong> is a Director of Ornate Quality Services and leads the
+                team from our office at Astralis Tower, Sector 94, Noida. Under his direction, Ornate
+                has grown into a team that serves brands across India and abroad, built on
+                transparency, precision and client success.
+              </p>
               <a href="mailto:chetan@ornatequality.com">chetan@ornatequality.com</a>
             </blockquote>
 
@@ -93,10 +98,15 @@ export default function About() {
                 <strong>2018</strong>
                 <span>Pan-India expansion</span>
               </div>
-              <div className={styles.timeItem} data-accent="true">
+              <div className={styles.timeItem}>
                 <i aria-hidden="true" />
                 <strong>2021</strong>
                 <span>Global client network</span>
+              </div>
+              <div className={styles.timeItem} data-accent="true">
+                <i aria-hidden="true" />
+                <strong>2026</strong>
+                <span>1 Lakh+ certifications</span>
               </div>
             </div>
 

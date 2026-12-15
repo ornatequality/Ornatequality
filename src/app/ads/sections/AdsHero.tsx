@@ -62,31 +62,56 @@ function IconWhatsApp(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-export default function AdsHero() {
+type AdsHeroCopy = {
+  taglineCount?: string;
+  tagline?: string;
+  headline?: string;
+  leadBefore?: string;
+  leadAccent?: string;
+  leadAfter?: string;
+  subheadline?: string;
+  pills?: readonly string[];
+  checks?: readonly string[];
+  ctaLabel?: string;
+  ariaLabel?: string;
+  form?: React.ReactNode;
+};
+
+export default function AdsHero({
+  taglineCount = "27+",
+  tagline = "certifications, registrations and inspections",
+  headline = "Product Certification, Registration and Inspection Services in India",
+  leadBefore = "Get your ",
+  leadAccent = "EPR registration",
+  leadAfter = " handled end to end.",
+  subheadline = "One team for every approval your product needs: BIS, EPR, WPC, BEE, LMPC and more, plus quality inspections at your supplier's factory.",
+  pills = PILLS,
+  checks = CHECKS,
+  ctaLabel = "Find My Approvals",
+  ariaLabel = "Product certification consultation",
+  form,
+}: AdsHeroCopy = {}) {
   return (
-    <section className={styles.hero} aria-label="Product certification consultation">
-      <div className={styles.heroInner}>
-        <div className={styles.heroLeft}>
+    <section className={styles.hero} aria-label={ariaLabel}>
+      <div className={form ? `${styles.heroInner} ${styles.heroInnerEnquire}` : styles.heroInner}>
+        <div className={form ? `${styles.heroLeft} ${styles.heroLeftFit}` : styles.heroLeft}>
           <p className={styles.tagline}>
-            <span className={styles.taglineCount}>27+</span>
-            certifications, registrations and inspections
+            <span className={styles.taglineCount}>{taglineCount}</span>
+            {tagline}
           </p>
 
-          <h1 className={styles.headline}>
-            Product Certification, Registration and Inspection Services in India
-          </h1>
+          <h1 className={styles.headline}>{headline}</h1>
 
           <p className={styles.leadLine}>
-            Get your <span>EPR registration</span> handled end to end.
+            {leadBefore}
+            <span>{leadAccent}</span>
+            {leadAfter}
           </p>
 
-          <p className={styles.subheadline}>
-            One team for every approval your product needs: BIS, EPR, WPC, BEE, LMPC and more, plus
-            quality inspections at your supplier&apos;s factory.
-          </p>
+          <p className={styles.subheadline}>{subheadline}</p>
 
           <div className={styles.pillRow} aria-label="Services">
-            {PILLS.map((pill) => (
+            {pills.map((pill) => (
               <span key={pill} className={styles.pill}>
                 {pill}
               </span>
@@ -94,7 +119,7 @@ export default function AdsHero() {
           </div>
 
           <ul className={styles.checkList}>
-            {CHECKS.map((item) => (
+            {checks.map((item) => (
               <li key={item}>
                 <IconCheck />
                 <span>{item}</span>
@@ -104,17 +129,27 @@ export default function AdsHero() {
 
           <div className={styles.ctaRow}>
             <a className={styles.ctaPrimary} href="#consultation-form">
-              Find My Approvals
+              {ctaLabel}
               <span aria-hidden="true">→</span>
             </a>
-            <a className={styles.ctaWhatsapp} href={WHATSAPP_HREF} target="_blank" rel="noreferrer">
+            <a
+              className={styles.ctaWhatsapp}
+              href={WHATSAPP_HREF}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="whatsapp"
+            >
               <IconWhatsApp />
               WhatsApp Us
             </a>
           </div>
         </div>
 
-        <div className={styles.heroRight} id="consultation-form">
+        <div
+          className={form ? `${styles.heroRight} ${styles.heroEnquire}` : styles.heroRight}
+          id="consultation-form"
+        >
+          {form ?? (
           <div className={styles.consultCard}>
             <div className={styles.consultPhoto}>
               <Image
@@ -183,6 +218,7 @@ export default function AdsHero() {
               ))}
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>

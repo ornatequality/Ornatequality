@@ -50,7 +50,6 @@ export default function ClientTestimonials({
                 What Clients Say About
                 <br />
                 <em>Ornate</em> Quality Services
-                <span className={styles.reviewsUnderline} aria-hidden="true" />
               </h2>
             </div>
             <p className={styles.reviewsIntro}>

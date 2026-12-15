@@ -57,7 +57,6 @@ export default function Importance() {
               Why Product Certification
               <br />
               Matters <em>in India</em>
-              <span className={styles.underline} aria-hidden="true" />
             </h2>
           </div>
           <p className={styles.intro}>
