@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { parseApiResponse } from "@/lib/parseApiResponse";
-import { pushGenerateLeadEvent } from "@/lib/analytics";
+import { pushGenerateLeadEvent, type AnalyticsPageType } from "@/lib/analytics";
 import styles from "@/styles/lpBis.module.css";
 
 export const LP_SOURCE = "lp-bis-certification";
@@ -23,7 +23,7 @@ type BisLpFormProps = {
   serviceLabel?: string;
   serviceOptions?: readonly string[];
   successText?: string;
-  analyticsPageType?: string;
+  analyticsPageType?: AnalyticsPageType;
 };
 
 function RequiredMark() {

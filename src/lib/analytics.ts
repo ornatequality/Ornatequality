@@ -1,5 +1,12 @@
+export type AnalyticsPageType =
+  | "ads_landing"
+  | "contact"
+  | "lp_bis"
+  | "lp_epr"
+  | "lp_bee";
+
 type LeadEventPayload = {
-  page_type: "ads_landing" | "contact" | "lp_bis";
+  page_type: AnalyticsPageType;
 };
 
 declare global {

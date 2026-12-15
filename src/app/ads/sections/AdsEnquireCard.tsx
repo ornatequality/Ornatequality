@@ -1,5 +1,6 @@
 import React from "react";
 import BisLpForm from "@/components/lp/bis/BisLpForm";
+import type { AnalyticsPageType } from "@/lib/analytics";
 import lpStyles from "@/styles/lpBis.module.css";
 import adsStyles from "@/styles/ads.module.css";
 
@@ -10,7 +11,7 @@ type AdsEnquireCardProps = {
   serviceOptions: readonly string[];
   defaultService?: string;
   successText: string;
-  analyticsPageType: string;
+  analyticsPageType: AnalyticsPageType;
 };
 
 export default function AdsEnquireCard({
