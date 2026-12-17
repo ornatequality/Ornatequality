@@ -728,6 +728,7 @@
   padding: 36px 0 28px;
   background: #fff;
   border-block: 1px solid #e5e9f1;
+  overflow: hidden;
 }
 
 .brandLeadersHead {
@@ -779,6 +780,32 @@
 @media (max-width: 720px) {
   .brandLeadersTitle {
     font-size: clamp(16px, 4.6vw, 24px) !important;
+    white-space: normal;
+  }
+
+  .brandLeadersSub {
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+  .brandLeaders .brandRow,
+  .brandRow {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .brandLeaders .brandTrack,
+  .brandTrack,
+  .brandTrackReverse {
+    gap: 8px;
+  }
+
+  .brandLeaders .brandCard,
+  .brandCard {
+    width: 86px;
+    height: 48px;
+    padding: 6px 8px;
+    border-radius: 10px;
   }
 }
 
@@ -3836,7 +3863,7 @@
 
 @media (max-width: 900px) {
   .bisSchemeGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .schemeAlignLeft .schemeLogo,
@@ -3867,8 +3894,9 @@
   .eprStreamGrid,
   .eprRoleGrid,
   .eprIncludeList,
-  .schemeGridFive {
-    grid-template-columns: 1fr;
+  .schemeGridFive,
+  .bisSchemeGrid {
+    grid-template-columns: 1fr 1fr;
   }
 
   .schemeGridFive > *:last-child:nth-child(odd) {
@@ -3876,12 +3904,21 @@
     max-width: none;
   }
 
-  .eprInfoLead,
-  .eprRoleCard p {
-    text-align: left;
+  .schemeLogo {
+    display: none;
   }
 
+  .eprStreamCard.schemeCard {
+    padding: 16px 12px 14px;
+  }
+
+  .eprInfoLead,
   .eprStreamCard.schemeCard p {
     text-align: justify;
+    text-justify: inter-word;
+  }
+
+  .eprRoleCard p {
+    text-align: left;
   }
 }

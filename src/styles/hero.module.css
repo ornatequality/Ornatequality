@@ -555,6 +555,11 @@ p.tagline {
 }
 
 @media (max-width: 1024px) {
+  .statsBar {
+    margin-top: 12px;
+    z-index: 1;
+  }
+
   .container {
     grid-template-columns: 1fr;
     padding-top: clamp(28px, 5vw, 40px);
@@ -845,7 +850,7 @@ p.tagline {
   .statsBar {
     padding-top: 0;
     padding-bottom: 0;
-    margin-top: -24px;
+    margin-top: 10px;
     margin-bottom: 8px;
     padding-left: max(16px, env(safe-area-inset-left));
     padding-right: max(16px, env(safe-area-inset-right));
